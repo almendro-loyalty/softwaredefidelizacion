@@ -1,0 +1,138 @@
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/familjen-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/familjen-grotesk-latin-700-normal.woff2) format('woff2')}
+
+:root{--cobalto:#1f4fd8;--rojo:#e5484d;--rojo-txt:#c42f35;--tinta:#111;--gris:#555;--linea:#111;--suave:#f3f5fb;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 18px/1.6 'Familjen Grotesk',system-ui,sans-serif}
+a{color:var(--cobalto);text-underline-offset:2px}
+a:hover{color:var(--tinta)}
+h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:1.6em 0 .5em}
+h1{font-size:clamp(34px,7vw,54px);margin-top:.4em}
+h2{font-size:clamp(25px,4.6vw,34px)}
+h3{font-size:21px}
+p,ul,ol{margin:0 0 1em}
+img{max-width:100%;height:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 20px;border-bottom:3px solid var(--linea);max-width:1100px;margin:0 auto}
+.brand{display:flex}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700;font-size:16px}
+.top nav a{color:var(--tinta);text-decoration:none;border-bottom:3px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--cobalto)}
+
+main{padding:0 20px}
+.ancho,.prosa{max-width:var(--max);margin:0 auto}
+.prosa{padding-bottom:20px}
+.prosa li{margin-bottom:.4em}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--cobalto);color:#fff;padding:3px 8px;border-radius:3px;margin:0 0 10px}
+.rojo-tag{background:var(--rojo-txt)}
+.lead{font-size:20px;color:#222}
+
+.btn{display:inline-block;background:var(--cobalto);color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:12px 18px;border-radius:4px;border:2px solid var(--tinta);cursor:pointer;font-family:inherit;line-height:1.25;text-align:center}
+.btn:hover{color:#fff;background:var(--tinta)}
+.btn.rojo{background:var(--rojo-txt)}
+.btn.rojo:hover{background:var(--tinta)}
+.btn.blanco{background:#fff;color:var(--tinta)}
+.btn.grande{display:block;width:100%;font-size:19px;padding:15px 16px}
+
+/* Portada */
+.hero{max-width:var(--max);margin:0 auto;padding:22px 0 6px}
+.hero h1{margin:.2em 0 .3em}
+.hero .lead{margin-bottom:14px}
+.marcas{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--gris);margin:0 0 16px;padding:0;list-style:none}
+.marcas li::before{content:'■ ';color:var(--rojo)}
+
+/* Veredicto y "no te dice" */
+.veredicto{border:3px solid var(--linea);border-left:12px solid var(--cobalto);padding:14px 16px 4px;margin:18px 0 24px}
+.veredicto p{font-size:21px;font-weight:700;line-height:1.3}
+.nodice{background:var(--suave);border-top:3px solid var(--rojo);padding:16px 18px 6px;margin:26px 0}
+.nodice ul{padding-left:20px}
+
+/* Quiz */
+.herramienta{max-width:var(--max);margin:0 auto}
+.quiz fieldset{border:0;border-top:3px solid var(--linea);margin:0;padding:12px 0 14px}
+.quiz legend{font-weight:700;font-size:19px;line-height:1.25;padding:0;margin-bottom:10px;float:left;width:100%}
+.quiz .ops{clear:both}
+.num{display:inline-block;background:var(--tinta);color:#fff;font-size:13px;padding:2px 6px;border-radius:3px;margin-right:4px;vertical-align:2px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ops span{display:block;border:2px solid var(--tinta);border-radius:4px;padding:8px 12px;font-size:16px;line-height:1.25;background:#fff}
+.ops input:checked+span{background:var(--cobalto);color:#fff;border-color:var(--cobalto)}
+.ops input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:2px}
+.falta{color:var(--rojo-txt);font-weight:700}
+.resultado{border:3px solid var(--linea);padding:16px 18px 6px;margin:22px 0;scroll-margin-top:10px}
+.resultado h2{margin-top:0}
+.r-linea{font-size:20px;font-weight:700;line-height:1.3}
+.resultado h3{margin-top:.6em}
+.trans{border:3px solid var(--linea);box-shadow:8px 8px 0 var(--cobalto);padding:16px 18px;margin:22px 0 30px}
+.trans h2{margin-top:0;font-size:25px}
+.trans ul{list-style:none;padding:0}
+.malos li::first-letter{color:var(--rojo-txt);font-weight:700}
+.buenos li::first-letter{color:var(--cobalto);font-weight:700}
+.bien-h,.chip-h{font-weight:700;margin-bottom:.4em}
+.chiprow{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
+.chip{flex:1;border:2px solid var(--tinta);border-radius:4px;background:var(--suave);padding:10px 12px;font-weight:700;line-height:1.3}
+.nota{text-align:center;font-size:16px;color:var(--gris);margin-top:8px}
+
+/* Almendro */
+.alm{max-width:var(--max);margin:40px auto;border:3px solid var(--linea);padding:20px 20px 22px;background:#fff}
+.alm h2{margin-top:.1em}
+.sello{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rojo-txt);border:2px solid var(--rojo-txt);padding:2px 8px;border-radius:3px;margin:0}
+.checks{list-style:none;padding:0}
+.checks li{margin-bottom:.35em}
+.contra{font-size:16px;color:var(--gris);border-top:1px solid #ccc;padding-top:10px}
+.pasos li{margin-bottom:.4em}
+
+/* Tablas */
+.tabla{overflow-x:auto;margin:0 0 1.4em}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
+th,td{border-bottom:1px solid #bbb;padding:9px 8px;text-align:left;vertical-align:top}
+thead th{border-bottom:3px solid var(--linea);font-size:15px}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+
+/* Listas propias */
+.check{list-style:none;padding:0}
+.check li{padding-left:30px;position:relative;margin-bottom:.6em}
+.check li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--tinta);border-radius:2px}
+dl.glosario dt{font-weight:700;font-size:20px;margin-top:1em;border-top:2px solid var(--linea);padding-top:10px}
+dl.glosario dd{margin:4px 0 0}
+.letras{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.letras a{display:block;border:2px solid var(--tinta);border-radius:3px;padding:2px 10px;text-decoration:none;font-weight:700;color:var(--tinta)}
+
+/* Migas, FAQ, más guías */
+.migas{max-width:var(--max);margin:14px auto 0;font-size:15px}
+.migas ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap}
+.migas li+li::before{content:'/';margin:0 8px;color:var(--gris)}
+.faq details{border-top:2px solid var(--linea);padding:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin:8px 0 0}
+.mas{max-width:var(--max);margin:30px auto}
+.tarjetas{list-style:none;padding:0;display:grid;gap:10px}
+.tarjetas a{display:block;border:2px solid var(--tinta);border-radius:4px;padding:12px 14px;text-decoration:none;color:var(--tinta)}
+.tarjetas a:hover{border-color:var(--cobalto);box-shadow:4px 4px 0 var(--cobalto)}
+.tarjetas b{display:block;color:var(--cobalto)}
+.tarjetas span{font-size:16px;color:var(--gris)}
+.cta-quiz{margin-top:16px}
+@media (min-width:700px){.tarjetas{grid-template-columns:1fr 1fr}}
+
+.pie{border-top:3px solid var(--linea);margin-top:40px;padding:22px 20px 30px;text-align:center;font-size:15px;color:var(--gris)}
+.pie nav{display:flex;justify-content:center;gap:18px;margin-bottom:8px;font-weight:700}
+.pie nav a{color:var(--tinta)}
+footer.pie::after{content:'Un proyecto de Almendro Labs';display:block;margin-top:10px;font-size:13px}
+.propiedad::before{content:'Un proyecto de Almendro Labs.';font-weight:700}
+
+.sticky{display:none}
+@media (max-width:760px){
+  .has-sticky .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;background:var(--cobalto);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border-top:3px solid var(--rojo);z-index:5}
+  .has-sticky{padding-bottom:52px}
+  body{font-size:17px}
+  .top{padding:12px 20px 10px}
+  .top nav{gap:2px 14px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top nav,.sticky,.pie,.alm,.trans{display:none}}
+.malos,.buenos{list-style:none;padding:0}

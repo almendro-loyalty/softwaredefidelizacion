@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Elige from '../components/Elige.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Elige tu CRM', path: '/elige-tu-crm/' }];
+---
+<Base
+  title="¿Qué CRM necesito? Test gratis de 6 preguntas"
+  description="Test de 6 preguntas: tipo de negocio, cómo vendes, cuántos clientes y quién lo usa. Te dice si necesitas CRM de ventas, lealtad en tienda o una hoja."
+  path="/elige-tu-crm/"
+  ld={[breadcrumbLd(migas)]}
+  sticky
+>
+  <Migas items={migas} />
+  <section class="hero">
+    <h1>Elige tu CRM en 6 preguntas</h1>
+    <p class="lead">Contesta las 6 y te damos el veredicto al momento. Sin registro: tus respuestas no salen de tu navegador.</p>
+  </section>
+  <div class="herramienta">
+    <Elige n={6} />
+  </div>
+  <article class="prosa">
+    <h2>Cómo sale tu veredicto</h2>
+    <p>No hay caja negra. Cada respuesta suma puntos a uno de tres perfiles y gana el que más suma. Si empatan lealtad y ventas, te mostramos lealtad y te lo decimos, porque es lo más barato de probar primero. La hoja solo gana si supera a los otros dos.</p>
+    <div class="tabla">
+      <table>
+        <caption>Qué suma cada respuesta</caption>
+        <thead><tr><th>Respuesta</th><th>Suma a</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr><td>Vendes en mostrador</td><td>Lealtad en tienda</td><td>3</td></tr>
+          <tr><td>Tú buscas al cliente (llamada, WhatsApp, visita)</td><td>CRM de ventas</td><td>3</td></tr>
+          <tr><td>Mitad y mitad</td><td>Lealtad y ventas</td><td>1 y 1</td></tr>
+          <tr><td>Cafetería, restaurante, belleza o tienda</td><td>Lealtad en tienda</td><td>2</td></tr>
+          <tr><td>Servicios profesionales o venta a empresas</td><td>CRM de ventas</td><td>2</td></tr>
+          <tr><td>El cliente vuelve cada semana o cada 2 a 4 semanas</td><td>Lealtad en tienda</td><td>2</td></tr>
+          <tr><td>El cliente vuelve cada 1 a 3 meses</td><td>Lealtad en tienda</td><td>1</td></tr>
+          <tr><td>El cliente casi nunca repite</td><td>CRM de ventas</td><td>1</td></tr>
+          <tr><td>Se cobra en el momento</td><td>Lealtad en tienda</td><td>2</td></tr>
+          <tr><td>La venta tarda unos días</td><td>CRM de ventas</td><td>1</td></tr>
+          <tr><td>La venta tarda semanas o meses, con cotización</td><td>CRM de ventas</td><td>3</td></tr>
+          <tr><td>Lo usa un equipo de ventas</td><td>CRM de ventas</td><td>2</td></tr>
+          <tr><td>Lo usas tú y quien atiende la caja</td><td>Lealtad en tienda</td><td>1</td></tr>
+          <tr><td>Lo usas solo tú</td><td>Aún te basta una hoja</td><td>1</td></tr>
+          <tr><td>Menos de 50 clientes al mes</td><td>Aún te basta una hoja</td><td>3</td></tr>
+          <tr><td>De 50 a 300 clientes al mes</td><td>Aún te basta una hoja</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Qué significa cada perfil</h2>
+    <h3>Necesitas un CRM de ventas</h3>
+    <p>Tu dinero depende del seguimiento: cotizas, llamas, insistes y cierras. Un CRM te dice a quién seguir hoy y en qué etapa va cada trato. Antes de elegir uno, lee <a href="/crm-para-pequenas-empresas/">cómo elegir CRM para una pequeña empresa</a> y revisa <a href="/crm-en-espanol/">qué tiene que traer en español</a>.</p>
+    <h3>Necesitas lealtad en tienda</h3>
+    <p>El cliente ya entra solo. Lo que te falta es que vuelva más seguido, y para eso un CRM de ventas es demasiado: nadie en la caja va a llenar fichas. Una tarjeta de lealtad hace el trabajo y, si es digital, te deja el registro de quién vuelve. La comparación completa está en <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a>.</p>
+    <h3>Aún te basta una hoja</h3>
+    <p>Con pocos clientes y una sola persona, una hoja de cálculo bien armada te da el orden que necesitas sin pagar nada. Cuando la hoja deje de alcanzarte, lo vas a notar: se te olvidan seguimientos o dos personas la editan a la vez. Ese día vuelve y lee <a href="/que-es-un-crm/">qué es un CRM</a>.</p>
+  </article>
+  <Guias actual="/elige-tu-crm/" />
+</Base>

@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Veredicto from '../components/Veredicto.astro';
+import NoTeDice from '../components/NoTeDice.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM para pequeñas empresas', path: '/crm-para-pequenas-empresas/' }];
+const pasos = [
+  { n: 'Confirma que es un problema de seguimiento', t: 'Haz el test de 6 preguntas. Si tu problema es que el cliente no vuelve, no necesitas un CRM de ventas sino lealtad en tienda.' },
+  { n: 'Escribe tus etapas de venta', t: 'Entre tres y seis, con nombres que use tu equipo: «pidió precio», «cotizado», «aceptó», «pagado».' },
+  { n: 'Lista las tres funciones que no pueden faltar', t: 'Casi siempre: contactos con historial, etapas y recordatorios. Todo lo demás es extra.' },
+  { n: 'Elige tres candidatos y haz la cuenta del año', t: 'Por cada uno: precio por usuario por el número de usuarios que tendrás, por 12 meses, más la ayuda de configuración si la cobran.' },
+  { n: 'Prueba con casos reales', t: 'Dos semanas, una muestra pequeña de clientes y todo tu equipo usándolo. Lo que no se use en la prueba no se usará después.' },
+  { n: 'Comprueba la salida y decide', t: 'Exporta tus datos de prueba antes de pagar. Quédate con el que tu equipo usó, no con el que tenía más funciones.' },
+];
+---
+<Base
+  title="CRM para pequeñas empresas: cuándo vale la pena"
+  description="Cuándo le conviene un CRM a una pequeña empresa, qué funciones importan de verdad, cómo hacer la cuenta del costo anual y cómo elegir en 6 pasos."
+  path="/crm-para-pequenas-empresas/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo elegir un CRM para una pequeña empresa', pasos)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>CRM para pequeñas empresas: cuándo sí, cuándo no y cómo elegir</h1>
+    <Veredicto texto="Para una pyme, el mejor CRM es el que tu equipo usa todos los días. El que tiene más funciones casi nunca es ese." />
+
+    <p>Las páginas de CRM están pensadas para empresas con equipos de ventas grandes. Una pequeña empresa tiene otro problema: poca gente, poco tiempo y nadie dedicado a «administrar el sistema». Por eso la pregunta no es cuál es el mejor CRM, sino cuál es el más simple que resuelve tu problema. A veces la respuesta es ninguno.</p>
+
+    <h2>Cuatro señales de que ya lo necesitas</h2>
+    <ul class="check">
+      <li><b>Se te escapan seguimientos.</b> Te acuerdas de un cliente cuando ya compró en otro lado.</li>
+      <li><b>Varias personas hablan con el mismo cliente</b> y ninguna sabe qué le dijo la otra.</li>
+      <li><b>Cotizas mucho y no sabes cuántas cotizaciones se cierran.</b></li>
+      <li><b>Tu lista vive en varios lugares:</b> el celular de uno, el correo de otro, una hoja que nadie actualiza.</li>
+    </ul>
+
+    <h2>Tres señales de que todavía no</h2>
+    <ul class="check">
+      <li><b>Vendes en mostrador y cobras en el momento.</b> No hay seguimiento que hacer; lo que importa es que el cliente regrese. Para eso lee <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a>.</li>
+      <li><b>Eres una persona con pocos clientes.</b> Una hoja de cálculo te alcanza.</li>
+      <li><b>No tienes un proceso de venta escrito.</b> Un CRM ordena un proceso; no lo inventa.</li>
+    </ul>
+
+    <h2>Qué funciones importan para una pyme</h2>
+    <div class="tabla">
+      <table>
+        <caption>Prioridad de funciones para un equipo pequeño</caption>
+        <thead><tr><th>Función</th><th>Prioridad</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>Contactos con historial</td><td><b>Imprescindible</b></td><td>Es la base: quién es y qué hablaron.</td></tr>
+          <tr><td>Etapas de venta</td><td><b>Imprescindible</b></td><td>Ver en qué va cada trato.</td></tr>
+          <tr><td>Recordatorios y tareas</td><td><b>Imprescindible</b></td><td>Es lo que evita perder ventas por olvido.</td></tr>
+          <tr><td>Exportar tus datos</td><td><b>Imprescindible</b></td><td>Tus clientes tienen que seguir siendo tuyos.</td></tr>
+          <tr><td>App en el celular</td><td>Útil</td><td>Si tu equipo vende fuera de la oficina.</td></tr>
+          <tr><td>Conexión con correo o mensajería</td><td>Útil</td><td>Ahorra copiar conversaciones a mano.</td></tr>
+          <tr><td>Reportes simples</td><td>Útil</td><td>Ventas ganadas, perdidas y dónde se caen.</td></tr>
+          <tr><td>Automatizaciones avanzadas</td><td>Puede esperar</td><td>Requieren tiempo para configurarlas bien.</td></tr>
+          <tr><td>Paneles de análisis, pronósticos</td><td>Puede esperar</td><td>Sirven con mucho volumen de datos.</td></tr>
+          <tr><td>Permisos complejos por rol</td><td>Puede esperar</td><td>Con tres personas casi nunca hacen falta.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>La cuenta del costo real</h2>
+    <p>El precio por usuario al mes engaña porque se ve chico. Haz la cuenta del año, en tu moneda. Ejemplo para que veas la operación, con números inventados: si un plan cuesta 20 de tu moneda por usuario al mes y van a ser 3 usuarios, son 20 × 3 × 12 = 720 al año. Súmale la ayuda de configuración si la cobran, y las horas de tu equipo cargando datos.</p>
+    <p>Ahora compáralo con lo que ganas: ¿cuántas ventas al año tendrías que salvar del olvido para cubrir esos 720? Si la respuesta es «una o dos» y sabes que hoy pierdes más que eso, el CRM se justifica. Si no lo sabes, empieza con una hoja y cuenta durante un mes los seguimientos que se te pasan.</p>
+
+    <h2>Cómo elegir en 6 pasos</h2>
+    <ol>
+      {pasos.map((p) => <li><b>{p.n}.</b> {p.t}</li>)}
+    </ol>
+    <p>El primer paso es el <a href="/elige-tu-crm/">test de 6 preguntas</a>. Para el cuarto, si alguno de tus candidatos tiene plan sin costo, revisa <a href="/crm-gratis/">qué suelen limitar los CRM gratis</a>. Y si tu equipo atiende clientes en varios países, suma la lista de <a href="/crm-en-espanol/">qué revisar en un CRM en español</a>.</p>
+
+    <NoTeDice>
+      <ul>
+        <li><b>La implementación es trabajo tuyo.</b> Aunque el software sea fácil, alguien tiene que decidir etapas, campos y reglas.</li>
+        <li><b>El plan que ves en la demo no es el que pagas.</b> Pregunta qué de lo que te mostraron viene en tu plan.</li>
+        <li><b>Los contratos anuales tienen descuento por algo.</b> Te amarran. Paga mensual hasta que tu equipo lo use de verdad.</li>
+        <li><b>Cada usuario extra cuesta.</b> Cuando contrates a alguien, tu CRM sube de precio.</li>
+      </ul>
+    </NoTeDice>
+
+    <h2>El error más común: comprar CRM para un negocio de mostrador</h2>
+    <p>Si tienes una cafetería, una barbería, una panadería o una tienda, tu cliente no necesita seguimiento: entra, compra y se va. Lo que te cuesta dinero no es una venta olvidada sino un cliente que deja de venir. Un CRM de ventas te pediría que alguien en la caja abra una ficha por cada cliente, y eso no pasa en una hora pico. Lo que funciona ahí es una tarjeta de lealtad. La diferencia completa está en <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a>.</p>
+
+    <h2>Cómo cargar tus datos sin perder una semana</h2>
+    <p>La mudanza de tus contactos es donde más pymes se atoran. No intentes cargar todo el primer día. Empieza por los clientes con los que tienes una venta abierta hoy: son pocos y son los que más importan. Después, los que te compraron en el último año. Lo demás puede esperar o quedarse en tu archivo viejo.</p>
+    <p>Antes de importar, limpia el archivo: una fila por cliente, una columna por dato, sin celdas combinadas y sin notas sueltas al final. Junta los repetidos. Guarda el archivo con codificación UTF-8 para que los acentos no se rompan. Y haz primero una importación de prueba con diez filas: si algo sale mal, es más fácil arreglar diez que mil.</p>
+    <p>Por último, decide una regla y escríbela: desde el día uno, todo cliente nuevo entra al CRM y no a la libreta. Si conviven los dos sistemas más de un mes, ganará la libreta.</p>
+
+    <h2>Antes de firmar</h2>
+    <p>Repasa esto con tu equipo, no solo contigo:</p>
+    <ul>
+      <li>¿Quién va a cargar los datos y cuándo? Ponle nombre y horario.</li>
+      <li>¿Qué hacemos el día que el CRM y la realidad no coincidan? (Siempre gana el CRM: si no está ahí, no pasó).</li>
+      <li>¿Cuándo revisamos si sirvió? Pon fecha a tres meses.</li>
+    </ul>
+    <p>Si no hay respuestas claras a estas tres preguntas, ningún CRM va a funcionar, por bueno que sea. Si te pierdes con algún término, el <a href="/glosario-crm/">glosario de CRM</a> lo traduce.</p>
+  </article>
+  <Guias actual="/crm-para-pequenas-empresas/" />
+</Base>

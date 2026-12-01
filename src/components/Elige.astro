@@ -1,0 +1,141 @@
+---
+import { almendroUrl } from '../data/site';
+interface Props { n?: 5 | 6; campaign?: string }
+const { n = 6, campaign = 'elige-tu-crm' } = Astro.props;
+const Q = [
+  { id: 'tipo', t: '¿Qué tipo de negocio tienes?', o: [
+    ['cafe', 'Cafetería o panadería'], ['rest', 'Restaurante o comida'], ['belleza', 'Barbería, salón o uñas'],
+    ['tienda', 'Tienda o minisúper'], ['servicios', 'Servicios profesionales o agencia'], ['b2b', 'Vendo a otras empresas'], ['otro', 'Otro'] ] },
+  { id: 'canal', t: '¿Cómo vendes casi siempre?', o: [
+    ['mostrador', 'En mostrador: el cliente llega'], ['persigo', 'Por llamada, WhatsApp o visita: yo busco al cliente'], ['mixto', 'Mitad y mitad'] ] },
+  { id: 'clientes', t: '¿Cuántos clientes distintos atiendes al mes?', o: [
+    ['c1', 'Menos de 50'], ['c2', 'De 50 a 300'], ['c3', 'De 300 a 1,000'], ['c4', 'Más de 1,000'] ] },
+  { id: 'freq', t: '¿Cada cuánto te vuelve a comprar el mismo cliente?', o: [
+    ['semana', 'Cada semana o más seguido'], ['mes', 'Cada 2 a 4 semanas'], ['trimestre', 'Cada 1 a 3 meses'], ['unavez', 'Una vez, o casi nunca repite'] ] },
+  { id: 'dur', t: '¿Cuánto tarda una venta, del primer contacto al pago?', o: [
+    ['momento', 'Se cobra en el momento'], ['dias', 'Unos días'], ['semanas', 'Semanas o meses, con cotización'] ] },
+  { id: 'quien', t: '¿Quién lo va a usar?', o: [
+    ['yo', 'Solo yo'], ['caja', 'Yo y quien atiende la caja'], ['equipo', 'Un equipo de ventas'] ] },
+];
+const preguntas = n === 6 ? Q : Q.filter((q) => q.id !== 'dur');
+const href = almendroUrl(campaign);
+---
+<form class="quiz" id="quiz" data-n={n} novalidate>
+  {preguntas.map((q, i) => (
+    <fieldset>
+      <legend><span class="num">{i + 1}/{preguntas.length}</span> {q.t}</legend>
+      <div class="ops">
+        {q.o.map(([v, l]) => <label><input type="radio" name={q.id} value={v} required> <span>{l}</span></label>)}
+      </div>
+    </fieldset>
+  ))}
+  <p class="falta" id="falta" role="alert" hidden></p>
+  <button class="btn rojo grande" type="submit">Ver mi veredicto →</button>
+</form>
+
+<section class="resultado" id="resultado" hidden aria-live="polite" tabindex="-1">
+  <p class="tag">Tu veredicto</p>
+  <h2 id="r-titulo"></h2>
+  <p class="r-linea" id="r-linea"></p>
+  <h3>Por qué</h3>
+  <ul id="r-por"></ul>
+  <div id="r-siguiente"></div>
+</section>
+
+<section class="trans" id="trans" hidden aria-labelledby="trans-h">
+  <h2 id="trans-h">Lo tuyo es lealtad en tienda. Si hoy la llevas en papel o «de memoria»:</h2>
+  <ul class="malos">
+    <li>✗ La tarjeta de papel se pierde: se queda en otra cartera y tu cliente empieza de cero.</li>
+    <li>✗ Se daña: se moja, se dobla y el sello se borra.</li>
+    <li>✗ Se copia: cualquiera consigue un sello parecido.</li>
+    <li>✗ No te deja datos: no sabes quién vuelve ni a quién llamar para que regrese.</li>
+  </ul>
+  <p class="bien-h">La tarjeta digital no tiene esos problemas.</p>
+  <ul class="buenos">
+    <li>✓ Vive en el celular de tu cliente: Apple Wallet o Google Wallet, sin descargar ninguna app.</li>
+    <li>✓ Sellas con un toque.</li>
+    <li>✓ Ves quién vuelve y quién dejó de venir.</li>
+    <li>✓ Le mandas una notificación cuando quieres que vuelva.</li>
+  </ul>
+  <p class="chip-h">Usa estos datos en el registro:</p>
+  <div class="chiprow"><output class="chip" id="chip"></output><button class="btn blanco" type="button" id="copiar">Copiar</button></div>
+  <a class="btn rojo grande" href={href} rel="sponsored noopener">Crea tu tarjeta digital · 7 días gratis →</a>
+  <p class="nota">Menos de $1 al día. Sin tarjeta de crédito.</p>
+</section>
+
+<script>
+  const TIPO: Record<string, string> = { cafe: 'Cafetería', rest: 'Restaurante', belleza: 'Barbería o salón', tienda: 'Tienda', servicios: 'Servicios', b2b: 'Venta a empresas', otro: 'Mi negocio' };
+  const PREMIO: Record<string, string> = { cafe: '1 café gratis', rest: '1 postre gratis', belleza: '1 servicio gratis', tienda: '1 producto de regalo', otro: '1 regalo de la casa', servicios: '1 regalo de la casa', b2b: '1 regalo de la casa' };
+  const SELLOS: Record<string, number> = { semana: 10, mes: 6, trimestre: 4, unavez: 4 };
+  type R = { L: number; V: number; H: number; por: { L: string[]; V: string[]; H: string[] } };
+  function puntuar(a: Record<string, string>): R {
+    const r: R = { L: 0, V: 0, H: 0, por: { L: [], V: [], H: [] } };
+    const s = (k: 'L' | 'V' | 'H', p: number, t: string) => { r[k] += p; r.por[k].push(t); };
+    if (a.canal === 'mostrador') s('L', 3, 'Vendes en mostrador: el cliente ya llega solo; lo que importa es que regrese.');
+    if (a.canal === 'mixto') { s('L', 1, 'Parte de tu venta es en mostrador.'); s('V', 1, 'Parte de tu venta la persigues tú.'); }
+    if (a.canal === 'persigo') s('V', 3, 'Tú buscas al cliente por llamada, WhatsApp o visita: necesitas saber a quién seguir y cuándo.');
+    if (['cafe', 'rest', 'belleza', 'tienda'].includes(a.tipo)) s('L', 2, 'Tu tipo de negocio vive de visitas repetidas.');
+    if (['servicios', 'b2b'].includes(a.tipo)) s('V', 2, 'Tu tipo de negocio cierra ventas una por una, con seguimiento.');
+    if (a.freq === 'semana' || a.freq === 'mes') s('L', 2, 'Tu cliente vuelve seguido: un premio por visitas tiene sentido.');
+    if (a.freq === 'trimestre') s('L', 1, 'Tu cliente vuelve, aunque no tan seguido.');
+    if (a.freq === 'unavez') s('V', 1, 'Tu cliente casi no repite: cada venta nueva cuenta.');
+    if (a.dur === 'momento') s('L', 2, 'Cobras en el momento: no hay un embudo largo que seguir.');
+    if (a.dur === 'dias') s('V', 1, 'Tus ventas tardan unos días: hay seguimiento entre el contacto y el pago.');
+    if (a.dur === 'semanas') s('V', 3, 'Tus ventas tardan semanas y llevan cotización: es justo lo que ordena un CRM de ventas.');
+    if (a.quien === 'equipo') s('V', 2, 'Hay un equipo vendiendo: necesitan ver lo mismo sin pisarse.');
+    if (a.quien === 'caja') s('L', 1, 'Lo usa quien atiende la caja: tiene que ser rápido, de un toque.');
+    if (a.quien === 'yo') s('H', 1, 'Lo vas a usar solo tú.');
+    if (a.clientes === 'c1') s('H', 3, 'Atiendes menos de 50 clientes al mes: te caben en una hoja.');
+    if (a.clientes === 'c2') s('H', 1, 'Con hasta 300 clientes al mes, una hoja todavía aguanta un tiempo.');
+    return r;
+  }
+  function perfil(r: R): 'L' | 'V' | 'H' {
+    if (r.H > r.L && r.H > r.V) return 'H';
+    return r.L >= r.V ? 'L' : 'V';
+  }
+  const TXT = {
+    L: ['Necesitas lealtad en tienda', 'Un CRM de ventas te sobra. Lo que te falta es que el cliente que ya entró vuelva más seguido.'],
+    V: ['Necesitas un CRM de ventas', 'Tu dinero está en el seguimiento: contactos, etapas y recordatorios. Ahí sí paga un CRM.'],
+    H: ['Aún te basta una hoja', 'No pagues un CRM todavía. Una hoja de cálculo bien armada te alcanza hoy.'],
+  };
+  const SIG = {
+    L: '<p>Lee <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a> para ver qué resuelve cada uno en un negocio de mostrador.</p>',
+    V: '<p>Antes de registrarte en cualquiera, pasa la <a href="/crm-gratis/">lista de lo que suelen limitar los planes gratis</a> y lee <a href="/crm-para-pequenas-empresas/">cómo elegir CRM para una pequeña empresa</a>.</p>',
+    H: '<p>Arma tu hoja con estas columnas: <b>nombre · teléfono · qué compró · fecha de la última compra · próximo paso · fecha del próximo paso</b>. Ordénala por la última columna cada lunes. Cuando no te alcance, lee <a href="/que-es-un-crm/">qué es un CRM</a>.</p>',
+  };
+  const form = document.getElementById('quiz') as HTMLFormElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fs = Array.from(form.querySelectorAll('fieldset'));
+    const a: Record<string, string> = {};
+    let falta = 0;
+    fs.forEach((f, i) => {
+      const c = f.querySelector('input:checked') as HTMLInputElement | null;
+      if (c) a[c.name] = c.value; else if (!falta) falta = i + 1;
+    });
+    const fal = $('falta');
+    if (falta) { fal.textContent = `Te falta la pregunta ${falta}.`; fal.hidden = false; return; }
+    fal.hidden = true;
+    const r = puntuar(a), p = perfil(r);
+    $('r-titulo').textContent = TXT[p][0];
+    $('r-linea').textContent = TXT[p][1] + (p !== 'H' && r.L === r.V ? ' Ojo: empataste entre lealtad y ventas; empieza por lealtad y revisa en 3 meses.' : '');
+    $('r-por').innerHTML = r.por[p].map((t) => `<li>${t}</li>`).join('');
+    $('r-siguiente').innerHTML = SIG[p];
+    const res = $('resultado'); res.hidden = false; res.dataset.perfil = p;
+    const tr = $('trans');
+    if (p === 'L') {
+      $('chip').textContent = `${TIPO[a.tipo]} · ${SELLOS[a.freq]} sellos · ${PREMIO[a.tipo]}`;
+      tr.hidden = false;
+    } else tr.hidden = true;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    res.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+    res.focus({ preventScroll: true });
+  });
+  $('copiar').addEventListener('click', async () => {
+    const t = $('chip').textContent || '';
+    const b = $('copiar');
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecciónalo y copia'; }
+    setTimeout(() => (b.textContent = 'Copiar'), 2000);
+  });
+</script>

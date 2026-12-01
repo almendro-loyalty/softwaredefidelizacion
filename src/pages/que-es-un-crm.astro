@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Veredicto from '../components/Veredicto.astro';
+import NoTeDice from '../components/NoTeDice.astro';
+import Faq from '../components/Faq.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Qué es un CRM', path: '/que-es-un-crm/' }];
+const pasos = [
+  { n: 'Escribe tu proceso de venta en papel', t: 'Anota las etapas por las que pasa un cliente, desde que te contacta hasta que te paga. Si no puedes escribirlas, el CRM no te las va a inventar.' },
+  { n: 'Decide qué dato guardas de cada cliente', t: 'Elige pocos campos: nombre, teléfono, qué le interesa, etapa y próximo paso con fecha. Lo demás puede esperar.' },
+  { n: 'Limpia tu lista actual', t: 'Junta contactos de la libreta, el celular y las hojas en un solo archivo, quita duplicados y guárdalo con codificación UTF-8 para que no se rompan los acentos.' },
+  { n: 'Prueba con 20 clientes reales durante dos semanas', t: 'Carga una muestra pequeña y úsala de verdad todos los días. Si en dos semanas nadie la abrió, el problema no era el software.' },
+  { n: 'Revisa cómo sales antes de cargar todo', t: 'Exporta tu muestra a CSV y ábrela. Si no puedes sacar tus datos completos, no metas el resto.' },
+];
+const qs = [
+  { q: '¿Qué significa CRM?', a: 'CRM son las siglas en inglés de Customer Relationship Management, gestión de la relación con el cliente. En la práctica se le dice CRM al software que guarda tus clientes, lo que hablaste con cada uno y lo que sigue.' },
+  { q: '¿Un CRM es lo mismo que una base de datos de clientes?', a: 'No del todo. Una base de datos guarda contactos. Un CRM además guarda el historial de cada conversación, las etapas de cada venta y te recuerda el próximo paso.' },
+  { q: '¿Necesito un CRM si vendo en mostrador?', a: 'Casi nunca. Si el cliente llega solo a tu local, lo que necesitas es que vuelva, y para eso sirve mejor una tarjeta de lealtad. Un CRM de ventas pide llenar fichas que nadie llena en la caja.' },
+  { q: '¿Puedo usar una hoja de cálculo como CRM?', a: 'Sí, mientras seas una sola persona y tengas pocos clientes. Cuando se te olvidan seguimientos o varias personas editan la misma hoja, es momento de pasar a un CRM.' },
+];
+---
+<Base
+  title="Qué es un CRM: para qué sirve y cuándo no lo necesitas"
+  description="Qué es un CRM, para qué sirve, qué tipos hay y cuándo no lo necesitas. Explicado en español, con ejemplos de negocio chico y sin jerga."
+  path="/que-es-un-crm/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo empezar con un CRM en 5 pasos', pasos), faqLd(qs)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Qué es un CRM, explicado sin rodeos</h1>
+    <Veredicto texto="Un CRM es una libreta de clientes con memoria y recordatorios. Si no vendes con seguimiento, probablemente no lo necesitas." />
+
+    <p>CRM son las siglas en inglés de <i>Customer Relationship Management</i>: gestión de la relación con el cliente. Cuando alguien dice «necesito un CRM», casi siempre habla de un programa que guarda en un solo lugar quién es cada cliente, qué hablaste con él, qué compró y qué toca hacer después.</p>
+    <p>Esa es la definición corta. La larga la escriben los vendedores de software, y por eso suena más complicada de lo que es. Aquí va lo que hace, lo que no hace y cómo saber si te conviene, sin jerga. Si alguna palabra se te atora, está en el <a href="/glosario-crm/">glosario de CRM</a>.</p>
+
+    <h2>Qué hace un CRM, en concreto</h2>
+    <p>Quítale el marketing y un CRM hace siete cosas. No todos hacen las siete, y no necesitas las siete:</p>
+    <ol>
+      <li><b>Guarda contactos.</b> Nombre, teléfono, correo, empresa y los campos que tú decidas.</li>
+      <li><b>Guarda el historial.</b> Cada llamada, mensaje, cotización y nota queda pegada al contacto. Si un vendedor se va, la historia se queda.</li>
+      <li><b>Ordena las ventas por etapas.</b> Lo que en inglés llaman <i>pipeline</i> o embudo: «contactado», «cotizado», «negociando», «ganado», «perdido». Ves de un vistazo cuánto tienes en cada etapa.</li>
+      <li><b>Te recuerda el próximo paso.</b> «Llamar a Rosa el jueves». Esta es la función que más dinero deja y la que menos se anuncia.</li>
+      <li><b>Saca reportes.</b> Cuántas ventas cerraste, cuántas perdiste y en qué etapa se caen.</li>
+      <li><b>Automatiza tareas repetidas.</b> Mandar un correo de seguimiento, asignar un contacto nuevo a un vendedor, mover un trato de etapa.</li>
+      <li><b>Se conecta con otras herramientas.</b> Correo, calendario, formularios de tu web, mensajería o facturación.</li>
+    </ol>
+    <p>Las cuatro primeras son el corazón. Las últimas tres son las que suben el precio.</p>
+
+    <h2>Los tres tipos de CRM</h2>
+    <p>En los libros se habla de tres tipos. En la vida real un mismo programa mezcla los tres, pero la división sirve para saber qué estás comprando:</p>
+    <div class="tabla">
+      <table>
+        <caption>Tipos de CRM y para quién es cada uno</caption>
+        <thead><tr><th>Tipo</th><th>Para qué sirve</th><th>Quién lo usa</th></tr></thead>
+        <tbody>
+          <tr><td><b>Operativo</b></td><td>El día a día: contactos, etapas, tareas, seguimiento.</td><td>Vendedores y quien atiende a los clientes.</td></tr>
+          <tr><td><b>Analítico</b></td><td>Mirar los datos: qué se vende, quién compra, dónde se pierden ventas.</td><td>El dueño o quien decide.</td></tr>
+          <tr><td><b>Colaborativo</b></td><td>Que varias áreas vean al mismo cliente: ventas, soporte, cobranza.</td><td>Equipos de varias personas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Un negocio chico necesita casi siempre el operativo y un poco del analítico. Si te venden «colaborativo» y en tu negocio trabajan tres personas en el mismo cuarto, te están vendiendo de más.</p>
+
+    <h2>Un día con CRM: ejemplo</h2>
+    <p>Ejemplo inventado para que lo veas en acción. Laura tiene una agencia pequeña que hace páginas web. Le escriben por WhatsApp, por correo y por su formulario.</p>
+    <p><b>Sin CRM:</b> Laura tiene cotizaciones en el correo, notas en el celular y una hoja que actualiza «cuando puede». Un cliente le pidió que lo llamara «en dos semanas» y a las tres semanas ya contrató a otro. Laura no se enteró de que lo perdió: simplemente se le olvidó.</p>
+    <p><b>Con CRM:</b> cada contacto nuevo entra con su origen. Cuando Laura cotiza, mueve el trato a «cotizado» y agenda «seguir en 14 días». El lunes abre el CRM y ve sus seguimientos del día. A fin de mes ve que la mayoría de sus tratos se caen después de cotizar, y decide llamar en vez de mandar el PDF por correo.</p>
+    <p>Fíjate en lo que hizo el CRM: no vendió nada. Le recordó a Laura lo que ella ya sabía que tenía que hacer, y le mostró dónde se le escapaban las ventas. Eso es todo, y para un negocio como el de Laura vale mucho.</p>
+
+    <h2>Cuándo sí necesitas un CRM</h2>
+    <ul class="check">
+      <li>Cada venta lleva más de una conversación antes de cerrarse.</li>
+      <li>Cotizas y luego tienes que perseguir la respuesta.</li>
+      <li>Más de una persona habla con los mismos clientes.</li>
+      <li>Ya se te olvidó dar seguimiento a alguien que estaba listo para comprar.</li>
+      <li>No sabes en qué etapa se te caen las ventas.</li>
+    </ul>
+    <p>Si marcaste tres o más, un CRM probablemente te paga solo. Haz el <a href="/elige-tu-crm/">test de 6 preguntas</a> para confirmarlo.</p>
+
+    <h2>Cuándo no lo necesitas</h2>
+    <ul class="check">
+      <li>Vendes en mostrador y cobras en el momento: no hay seguimiento que hacer.</li>
+      <li>Atiendes a pocos clientes y lo llevas tú solo.</li>
+      <li>Nadie en tu equipo va a cargar los datos. Un CRM vacío es una suscripción, no una herramienta.</li>
+      <li>Lo que quieres en realidad es que tus clientes vuelvan más seguido. Eso lo resuelve un programa de lealtad, no un CRM de ventas: lo explicamos en <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a>.</li>
+    </ul>
+
+    <h2>CRM, hoja de cálculo o tarjeta de lealtad</h2>
+    <div class="tabla">
+      <table>
+        <caption>Tres herramientas, tres trabajos distintos</caption>
+        <thead><tr><th></th><th>Hoja de cálculo</th><th>CRM de ventas</th><th>Tarjeta de lealtad</th></tr></thead>
+        <tbody>
+          <tr><td><b>Resuelve</b></td><td>Tener la lista en un solo lugar</td><td>Seguir cada venta hasta cerrarla</td><td>Que el cliente vuelva</td></tr>
+          <tr><td><b>Quién carga el dato</b></td><td>Tú, a mano</td><td>El vendedor, en cada contacto</td><td>Sale solo cuando sellas</td></tr>
+          <tr><td><b>Te recuerda cosas</b></td><td>No</td><td>Sí</td><td>Según la herramienta</td></tr>
+          <tr><td><b>Para quién</b></td><td>Una persona, pocos clientes</td><td>Venta con seguimiento</td><td>Negocio de mostrador</td></tr>
+          <tr><td><b>Qué cuesta</b></td><td>Tu tiempo</td><td>Suscripción, casi siempre por usuario, más tu tiempo</td><td>Desde imprimir tarjetas hasta una suscripción</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <NoTeDice>
+      <ul>
+        <li><b>El CRM no vende solo.</b> Ordena lo que tu equipo ya hace. Si nadie da seguimiento hoy, mañana tampoco, pero con un registro más caro.</li>
+        <li><b>El trabajo es cargar datos.</b> La demo se ve vacía y limpia. Tu CRM real va a depender de que alguien escriba cada llamada.</li>
+        <li><b>El precio crece contigo.</b> Muchos cobran por usuario o por número de contactos. Haz la cuenta con el equipo que vas a tener en un año, no con el de hoy.</li>
+        <li><b>Salir cuesta.</b> Antes de cargar tus clientes, comprueba que puedes exportarlos completos, con historial.</li>
+        <li><b>Las automatizaciones no vienen hechas.</b> Alguien tiene que configurarlas, y en los planes baratos suelen venir recortadas.</li>
+      </ul>
+    </NoTeDice>
+
+    <h2>Cómo empezar con un CRM en 5 pasos</h2>
+    <ol>
+      {pasos.map((p) => <li><b>{p.n}.</b> {p.t}</li>)}
+    </ol>
+    <p>Si vas a empezar con un plan sin costo, lee primero <a href="/crm-gratis/">qué suelen limitar los CRM gratis</a>. Y si tu equipo habla español con clientes de varios países, revisa <a href="/crm-en-espanol/">lo que tiene que traer un CRM en español</a>.</p>
+
+    <h2>Las preguntas que hay que hacerle al vendedor</h2>
+    <p>Si llegas a una demo, lleva esta lista. Las respuestas vagas también son respuestas:</p>
+    <ul>
+      <li>¿Cuánto pago al año con el número de usuarios que tendré, no con el de hoy?</li>
+      <li>¿Qué funciones de la demo no vienen en el plan que estoy viendo?</li>
+      <li>¿Cómo exporto todos mis datos, con historial, si me voy?</li>
+      <li>¿Quién me ayuda a configurarlo y cuánto cuesta esa ayuda?</li>
+      <li>¿En qué idioma y en qué horario me contesta el soporte?</li>
+      <li>¿Qué pasa con mis datos si dejo de pagar?</li>
+    </ul>
+    <p>Un vendedor que contesta esto claro y por escrito ya te dijo mucho de cómo va a ser después.</p>
+  </article>
+  <div class="prosa"><Faq qs={qs} /></div>
+  <Guias actual="/que-es-un-crm/" />
+</Base>

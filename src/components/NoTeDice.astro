@@ -1,0 +1,5 @@
+---
+interface Props { titulo?: string }
+const { titulo = 'Lo que el vendedor no te dice' } = Astro.props;
+---
+<aside class="nodice"><p class="tag rojo-tag">{titulo}</p><slot /></aside>

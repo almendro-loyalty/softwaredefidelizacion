@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Glosario de CRM', path: '/glosario-crm/' }];
+const T: [string, string][] = [
+  ['API', 'Puerta para que dos programas se hablen sin que tú copies datos a mano. Si un CRM no la tiene, conectarlo con otras herramientas depende de lo que el fabricante haya hecho.'],
+  ['Asiento', 'Otra forma de decir usuario de pago. «Precio por asiento» es precio por persona que entra al sistema.'],
+  ['Automatización', 'Una regla que hace algo sola: «cuando un trato pase a cotizado, crea una tarea de seguimiento a 7 días». Ahorra tiempo, pero alguien la tiene que configurar.'],
+  ['Campo personalizado', 'Un dato que agregas tú porque el formulario estándar no lo trae, como «talla» o «fecha de cumpleaños».'],
+  ['Ciclo de venta', 'El tiempo que pasa entre el primer contacto y el pago. Si es corto, casi no necesitas CRM; si es largo, lo necesitas más.'],
+  ['Cliente frecuente', 'El que vuelve seguido. En un negocio de mostrador es el que más importa, y el que una tarjeta de lealtad cuida.'],
+  ['Contacto', 'Una persona guardada en el CRM, con sus datos y su historial.'],
+  ['Cuenta', 'En muchos CRM, la empresa a la que pertenecen varios contactos. Si vendes a personas y no a empresas, ignórala.'],
+  ['CRM', 'Siglas de Customer Relationship Management: gestión de la relación con el cliente. El software que guarda tus clientes, lo que hablaste con ellos y lo que sigue.'],
+  ['CSV', 'Archivo de texto con columnas separadas por comas. Es el formato universal para importar y exportar contactos.'],
+  ['Deduplicar', 'Juntar los contactos repetidos. Sin esto, el mismo cliente aparece tres veces con datos distintos.'],
+  ['Embudo', 'Las etapas por las que pasa una venta, de muchos interesados arriba a pocos clientes abajo. También se le dice pipeline.'],
+  ['Etapa', 'Cada escalón del embudo: «contactado», «cotizado», «ganado». Usa los nombres que ya usa tu equipo.'],
+  ['Etiqueta', 'Marca libre que le pones a un contacto para agruparlo, como «mayoreo» o «evento de diciembre».'],
+  ['Exportar', 'Sacar tus datos del CRM a un archivo. Revisa que se pueda antes de cargar tus clientes.'],
+  ['Frecuencia de compra', 'Cada cuánto te compra el mismo cliente. Si es alta, piensa en lealtad antes que en CRM.'],
+  ['Historial', 'El registro de todo lo que pasó con un contacto: llamadas, mensajes, compras, notas.'],
+  ['Importar', 'Subir contactos desde un archivo al CRM. Haz primero la prueba con pocos y con acentos.'],
+  ['Integración', 'Conexión ya hecha entre el CRM y otra herramienta, como tu correo o tu calendario.'],
+  ['Lead', 'Un posible cliente que mostró interés pero aún no compra. En español, «prospecto» o «interesado».'],
+  ['Oportunidad', 'Una venta posible con un cliente concreto, que avanza por las etapas del embudo. También se le dice trato.'],
+  ['Onboarding', 'La puesta en marcha: configurar el CRM, cargar datos y enseñar al equipo. Pregunta si tiene costo.'],
+  ['Pipeline', 'Embudo de ventas, en inglés.'],
+  ['Plan gratis', 'Un plan sin costo y sin fecha de vencimiento, casi siempre con topes. No confundir con prueba gratis.'],
+  ['Programa de lealtad', 'Un sistema para premiar al cliente que vuelve, como una tarjeta de sellos. No es lo mismo que un CRM de ventas.'],
+  ['Prospecto', 'Ver lead.'],
+  ['Prueba gratis', 'Acceso casi completo durante unos días. Al terminar pagas o pierdes el acceso.'],
+  ['Reporte', 'Una vista de tus datos para decidir: ventas por mes, por vendedor, por etapa.'],
+  ['Retención', 'Que el cliente se quede contigo y siga comprando. Lo contrario de la tasa de abandono.'],
+  ['Rol', 'Lo que un usuario puede ver o hacer dentro del CRM. Con equipos chicos casi no hace falta.'],
+  ['Segmento', 'Un grupo de contactos que cumplen una condición, como «compraron en los últimos 30 días».'],
+  ['Tarjeta de sellos', 'Tarjeta de lealtad que suma un sello por visita y da un premio al completarla. Puede ser de papel o vivir en el celular del cliente.'],
+  ['Tasa de abandono', 'La parte de tus clientes que deja de comprar en un periodo. En inglés, churn.'],
+  ['Tasa de conversión', 'De cada cuántos interesados, cuántos terminan comprando. Se calcula dividiendo ventas entre interesados.'],
+  ['Ticket promedio', 'Lo que gasta en promedio un cliente por compra: total vendido entre número de compras.'],
+  ['Trato', 'Ver oportunidad.'],
+  ['Valor de vida del cliente', 'Lo que te deja un cliente durante todo el tiempo que te compra. Ejemplo de cuenta, en tu moneda: ticket promedio × compras al año × años que se queda.'],
+  ['Wallet', 'La cartera digital del celular: Apple Wallet en iPhone y Google Wallet en Android. Ahí pueden vivir boletos, tarjetas y tarjetas de lealtad.'],
+];
+const letras = [...new Set(T.map(([t]) => t[0].toUpperCase()))];
+const idDe = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
+---
+<Base
+  title="Glosario de CRM: términos explicados en español"
+  description="Lead, embudo, etapa, segmento, tasa de abandono y más: las palabras de los CRM explicadas en una o dos líneas, en español y con ejemplos de negocio chico."
+  path="/glosario-crm/"
+  ld={[breadcrumbLd(migas), { '@type': 'DefinedTermSet', name: 'Glosario de CRM', hasDefinedTerm: T.map(([t, d]) => ({ '@type': 'DefinedTerm', name: t, description: d })) }]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Glosario de CRM sin rodeos</h1>
+    <p class="lead">{T.length} palabras que vas a oír en cualquier demo de CRM, traducidas a lo que significan para tu negocio. Si quieres el panorama completo, lee <a href="/que-es-un-crm/">qué es un CRM</a>.</p>
+    <ul class="letras" aria-label="Ir a la letra">
+      {letras.map((l) => <li><a href={`#letra-${l.toLowerCase()}`}>{l}</a></li>)}
+    </ul>
+    <dl class="glosario">
+      {T.map(([t, d], i) => (
+        <>
+          <dt id={i === 0 || T[i - 1][0][0] !== t[0] ? `letra-${t[0].toLowerCase()}` : idDe(t)}>{t}</dt>
+          <dd>{d}</dd>
+        </>
+      ))}
+    </dl>
+    <p>¿Ya entiendes las palabras pero no sabes qué te toca? Haz el <a href="/elige-tu-crm/">test de 6 preguntas</a>, o revisa <a href="/crm-gratis/">qué limitan los CRM gratis</a> antes de registrarte.</p>
+  </article>
+  <Guias actual="/glosario-crm/" />
+</Base>

@@ -1,0 +1,13 @@
+---
+import { GUIAS } from '../data/site';
+interface Props { actual?: string; titulo?: string }
+const { actual = '', titulo = 'Sigue leyendo' } = Astro.props;
+const lista = GUIAS.filter((g) => g.href !== actual);
+---
+<section class="mas" aria-labelledby="mas-h">
+  <h2 id="mas-h">{titulo}</h2>
+  <ul class="tarjetas">
+    {lista.map((g) => <li><a href={g.href}><b>{g.t} →</b><span>{g.d}</span></a></li>)}
+  </ul>
+  <p class="cta-quiz"><a class="btn" href="/elige-tu-crm/">Elige tu CRM en 6 preguntas →</a></p>
+</section>

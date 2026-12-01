@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Veredicto from '../components/Veredicto.astro';
+import NoTeDice from '../components/NoTeDice.astro';
+import Almendro from '../components/Almendro.astro';
+import Guias from '../components/Guias.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM o tarjeta de lealtad', path: '/crm-vs-tarjeta-de-lealtad/' }];
+const qs = [
+  { q: '¿Una tarjeta de lealtad es un CRM?', a: 'No. Un CRM de ventas sirve para seguir cada venta antes de cerrarla. Una tarjeta de lealtad sirve para que el cliente que ya compró vuelva. Una tarjeta digital, además, te deja saber quién vuelve y quién dejó de venir.' },
+  { q: '¿Qué conviene a una cafetería: CRM o tarjeta de lealtad?', a: 'Casi siempre la tarjeta de lealtad. En una cafetería el cliente llega solo y paga en el momento; lo que importa es que vuelva, y nadie en la caja va a llenar fichas de CRM en hora pico.' },
+  { q: '¿Puedo tener los dos?', a: 'Sí, si tienes dos tipos de cliente: el que entra al local y el que te compra por volumen con pedidos negociados. Cada herramienta trabaja con su cliente.' },
+];
+---
+<Base
+  title="CRM o tarjeta de lealtad: qué necesita tu negocio"
+  description="Para un negocio de mostrador, ¿CRM o tarjeta de lealtad? Qué resuelve cada uno, quién carga los datos y cuándo te sirven los dos. Con tabla y ejemplos."
+  path="/crm-vs-tarjeta-de-lealtad/"
+  ld={[breadcrumbLd(migas), faqLd(qs)]}
+  sticky
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>CRM vs. tarjeta de lealtad para un negocio de mostrador</h1>
+    <Veredicto texto="Si tu cliente entra solo a tu local, una tarjeta de lealtad te sirve más que un CRM: lo hace volver, y el registro sale solo." />
+
+    <p>Muchos dueños de cafeterías, barberías, panaderías y tiendas buscan «un CRM» porque quieren lo mismo: conocer a sus clientes y que regresen. Es una buena intención con la herramienta equivocada. Un CRM de ventas está hecho para perseguir ventas; tu negocio no persigue a nadie, porque el cliente ya entró por la puerta. Lo que necesitas es que vuelva.</p>
+    <p>Esta guía compara las dos herramientas desde el mostrador: qué resuelve cada una, quién hace el trabajo y cuándo tiene sentido tener las dos.</p>
+
+    <h2>La diferencia en una tabla</h2>
+    <div class="tabla">
+      <table>
+        <caption>CRM de ventas contra tarjeta de lealtad, en un negocio de mostrador</caption>
+        <thead><tr><th></th><th>CRM de ventas</th><th>Tarjeta de lealtad</th></tr></thead>
+        <tbody>
+          <tr><td><b>Para qué está hecho</b></td><td>Seguir cada venta hasta cerrarla</td><td>Que el cliente que ya compró vuelva</td></tr>
+          <tr><td><b>Momento clave</b></td><td>Antes de la venta</td><td>Después de la venta</td></tr>
+          <tr><td><b>Quién lo usa</b></td><td>Un vendedor con tiempo para escribir</td><td>Quien atiende la caja, en segundos</td></tr>
+          <tr><td><b>Cómo se carga el dato</b></td><td>A mano, en cada conversación</td><td>Al sellar la visita</td></tr>
+          <tr><td><b>Qué ve el cliente</b></td><td>Nada: es interno</td><td>Su avance hacia el premio</td></tr>
+          <tr><td><b>Qué mide</b></td><td>Tratos, etapas, ventas ganadas y perdidas</td><td>Visitas, quién vuelve y quién dejó de venir</td></tr>
+          <tr><td><b>Riesgo</b></td><td>Que nadie lo llene en hora pico</td><td>En papel: que se pierda, se dañe o se copie</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Por qué un CRM no funciona en la caja</h2>
+    <p>Imagina la hora pico de una cafetería. Hay fila, la máquina suena, alguien pide la clave del wifi. Un CRM le pide a quien cobra que busque al cliente, abra su ficha y escriba qué compró. No va a pasar. Y un CRM que no se llena no sirve: tendrás una lista de nombres a medias y una suscripción mensual.</p>
+    <p>El otro problema es de enfoque. Un CRM de ventas está pensado para cosas que en tu negocio no existen: cotizaciones, etapas, tratos perdidos. Te vas a pasar la configuración borrando campos que no necesitas.</p>
+
+    <h2>Qué resuelve una tarjeta de lealtad</h2>
+    <p>La tarjeta de lealtad hace una sola cosa y la hace bien: le da al cliente una razón concreta para volver. Cada visita suma un sello y, al completar la tarjeta, se lleva un premio. El cliente ve su avance y tú no tienes que hacer nada más que sellar.</p>
+    <p>La pregunta es en qué formato. La tarjeta de papel es barata y conocida, pero tiene límites claros:</p>
+    <ul class="malos">
+      <li>✗ La tarjeta de papel se pierde: se queda en otra cartera y tu cliente empieza de cero.</li>
+      <li>✗ Se daña: se moja, se dobla y el sello se borra.</li>
+      <li>✗ Se copia: cualquiera consigue un sello parecido.</li>
+      <li>✗ No te deja datos: no sabes quién vuelve ni a quién llamar para que regrese.</li>
+    </ul>
+    <p>La tarjeta digital resuelve justo esos cuatro puntos:</p>
+    <ul class="buenos">
+      <li>✓ Vive en el celular de tu cliente: Apple Wallet o Google Wallet, sin descargar ninguna app.</li>
+      <li>✓ Sellas con un toque.</li>
+      <li>✓ Ves quién vuelve y quién dejó de venir.</li>
+      <li>✓ Le mandas una notificación cuando quieres que vuelva.</li>
+    </ul>
+    <p>Fíjate en el tercer punto: la tarjeta digital te da justo el dato que buscabas en un CRM (quién es tu cliente frecuente y quién dejó de venir), pero sin que nadie en la caja escriba nada.</p>
+
+    <h2>Ejemplos por tipo de negocio</h2>
+    <div class="tabla">
+      <table>
+        <caption>Qué le conviene a cada negocio</caption>
+        <thead><tr><th>Negocio</th><th>Cómo vende</th><th>Lo que le conviene</th></tr></thead>
+        <tbody>
+          <tr><td>Cafetería o panadería</td><td>Mostrador, visitas frecuentes</td><td>Tarjeta de lealtad</td></tr>
+          <tr><td>Barbería o salón de uñas</td><td>Cita o mostrador, cliente que repite</td><td>Tarjeta de lealtad</td></tr>
+          <tr><td>Restaurante</td><td>Mesa o mostrador</td><td>Tarjeta de lealtad</td></tr>
+          <tr><td>Agencia o despacho</td><td>Cotización y seguimiento</td><td>CRM de ventas</td></tr>
+          <tr><td>Distribuidora que vende a empresas</td><td>Visitas y pedidos negociados</td><td>CRM de ventas</td></tr>
+          <tr><td>Tienda que también vende por mayoreo</td><td>Las dos cosas</td><td>Tarjeta de lealtad en tienda; CRM solo si el mayoreo crece</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>¿No sabes en cuál caes? El <a href="/elige-tu-crm/">test de 6 preguntas</a> te lo dice al momento.</p>
+
+    <h2>Qué datos te deja cada uno</h2>
+    <p>Muchos dueños buscan un CRM porque quieren «tener la base de datos de sus clientes». Vale la pena ver qué base de datos te queda con cada opción.</p>
+    <p><b>Con un CRM de ventas</b> te queda lo que alguien escribió: nombres, teléfonos, notas de conversaciones. Si en tu negocio nadie escribe, te queda una lista vacía. Y aunque se llene, no te dice nada de cada cuánto vuelve cada cliente, porque el CRM no se entera de las visitas en el mostrador.</p>
+    <p><b>Con una tarjeta de lealtad de papel</b> no te queda nada. La tarjeta está en la cartera del cliente; tú solo ves el sello cuando la trae.</p>
+    <p><b>Con una tarjeta de lealtad digital</b> el dato sale del mismo gesto de sellar: cada visita queda registrada. Así puedes ver quién es tu cliente frecuente, quién bajó el ritmo y quién dejó de venir, sin que nadie llene una ficha. Para un negocio de mostrador, esa es la base de datos que importa.</p>
+
+    <h2>Cuándo te sirven los dos</h2>
+    <p>Hay negocios con dos clientes distintos bajo el mismo techo: el que entra al local y el que te pide por volumen. Una panadería que también surte a cafeterías, por ejemplo. En ese caso, la tarjeta de lealtad trabaja en el mostrador y el CRM trabaja con los pedidos grandes, cada uno en lo suyo. No intentes que una herramienta haga el trabajo de la otra. Si te interesa el lado del CRM, empieza por <a href="/crm-para-pequenas-empresas/">cómo elegir CRM para una pequeña empresa</a>.</p>
+
+    <NoTeDice>
+      <ul>
+        <li><b>Un CRM de ventas en un negocio de mostrador se queda vacío.</b> No es falta de disciplina del equipo: es la herramienta equivocada para ese momento.</li>
+        <li><b>Muchos CRM venden «módulos de lealtad» aparte.</b> Pregunta si el cliente los ve en su celular o si es solo una etiqueta interna.</li>
+        <li><b>La lealtad tampoco es magia.</b> Un premio que nadie quiere no hace volver a nadie. Elige un premio que tu cliente frecuente de verdad quiera.</li>
+      </ul>
+    </NoTeDice>
+  </article>
+  <Almendro campaign="transicion" ampliada />
+  <div class="prosa"><Faq qs={qs} /></div>
+  <Guias actual="/crm-vs-tarjeta-de-lealtad/" />
+</Base>

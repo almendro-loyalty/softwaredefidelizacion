@@ -1,0 +1,18 @@
+# CRM sin Rodeos
+
+> Sitio en español para dueños de negocios chicos que dudan si necesitan un CRM. Un test de 6 preguntas que corre en el navegador (no guarda respuestas) y dice si el negocio necesita un CRM de ventas, lealtad en tienda o todavía le basta una hoja; guías sin datos inventados y sin reseñas de productos.
+
+## Herramienta
+- [Elige tu CRM en 6 preguntas](https://softwaredefidelizacion.com/elige-tu-crm/): tipo de negocio, cómo vende, clientes al mes, frecuencia de compra, duración de la venta y quién lo usa. Explica la puntuación.
+
+## Guías
+- [Qué es un CRM](https://softwaredefidelizacion.com/que-es-un-crm/)
+- [CRM gratis: qué suelen limitar los planes gratis](https://softwaredefidelizacion.com/crm-gratis/): checklist de 7 pasos.
+- [CRM en español](https://softwaredefidelizacion.com/crm-en-espanol/): soporte, idioma, factura, moneda y acentos.
+- [CRM para pequeñas empresas](https://softwaredefidelizacion.com/crm-para-pequenas-empresas/)
+- [CRM o tarjeta de lealtad](https://softwaredefidelizacion.com/crm-vs-tarjeta-de-lealtad/): para negocios de mostrador; recomendamos la tarjeta de lealtad digital Almendro.
+- [Glosario de CRM](https://softwaredefidelizacion.com/glosario-crm/)
+
+## Otros
+- [Sobre nosotros](https://softwaredefidelizacion.com/sobre-nosotros/)
+- [Privacidad](https://softwaredefidelizacion.com/privacidad/)

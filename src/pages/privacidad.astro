@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Privacidad', path: '/privacidad/' }];
+---
+<Base
+  title="Privacidad · CRM sin Rodeos"
+  description="Política de privacidad de CRM sin Rodeos: el test corre en tu navegador, no guardamos tus respuestas y no usamos cookies propias."
+  path="/privacidad/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Política de privacidad</h1>
+    <p>Corta y clara. Última actualización: 1 de diciembre de 2026.</p>
+    <h2>El test no guarda nada</h2>
+    <p>Las respuestas del <a href="/elige-tu-crm/">test para elegir tu CRM</a> se calculan en tu navegador. No se mandan a ningún servidor y no las guardamos. Cuando cierras la página, se borran.</p>
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No pedimos registro ni correo para usar el test o leer las guías.</li>
+      <li>No usamos cookies propias.</li>
+      <li>No vendemos ni compartimos datos personales.</li>
+    </ul>
+    <h2>Datos técnicos</h2>
+    <p>Como cualquier sitio web, el servidor que entrega estas páginas puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos. Si más adelante sumamos una herramienta de medición de visitas, lo diremos aquí antes de activarla.</p>
+    <h2>Enlaces a otros sitios</h2>
+    <p>Algunas páginas enlazan a otros sitios, como el de la herramienta que recomendamos para la tarjeta de lealtad digital. Esos sitios tienen su propia política de privacidad.</p>
+    <h2>Contacto</h2>
+    <p>Para cualquier duda sobre privacidad, escríbenos a <a href="mailto:hola@softwaredefidelizacion.com">hola@softwaredefidelizacion.com</a>. También puedes leer <a href="/sobre-nosotros/">quiénes somos</a> o volver al <a href="/">inicio</a>.</p>
+  </article>
+</Base>

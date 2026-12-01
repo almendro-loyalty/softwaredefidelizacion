@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Veredicto from '../components/Veredicto.astro';
+import NoTeDice from '../components/NoTeDice.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM en español', path: '/crm-en-espanol/' }];
+---
+<Base
+  title="CRM en español: qué revisar en soporte, idioma y factura"
+  description="Un CRM en español es más que un menú traducido: soporte que te conteste, documentación, factura local, moneda y acentos que no se rompan. Qué revisar."
+  path="/crm-en-espanol/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>CRM en español: lo que hay que revisar más allá del menú</h1>
+    <Veredicto texto="Que el menú esté en español no basta: revisa quién te contesta, cómo te cobran y si tus acentos sobreviven a una importación." />
+
+    <p>Casi cualquier CRM se puede poner en español con un clic en la configuración. Eso es la interfaz, y es lo menos importante. Lo que de verdad se nota en el día a día es otra cosa: si te contesta alguien en tu idioma cuando algo falla, si la ayuda está escrita para tu país, si la factura te sirve para tu contabilidad y si los nombres de tus clientes se guardan bien.</p>
+    <p>Esta guía es la lista de lo que hay que revisar. No nombramos productos porque no podemos comprobar hoy lo que ofrece cada uno, y esas condiciones cambian. Con esta lista lo compruebas tú en una tarde.</p>
+
+    <h2>Las seis capas del español</h2>
+    <ol>
+      <li><b>Interfaz.</b> Menús, botones y mensajes. La parte fácil, aunque a veces queda a medias: menús en español y avisos de error en inglés.</li>
+      <li><b>Soporte.</b> Quién te contesta, en qué idioma, por qué canal y en qué horario.</li>
+      <li><b>Documentación.</b> Los artículos de ayuda, los videos y los tutoriales. A veces solo están en inglés o traducidos a máquina.</li>
+      <li><b>Cobro y factura.</b> En qué moneda te cobran, si aceptan tu forma de pago y si emiten una factura que te sirva en tu país.</li>
+      <li><b>Formatos locales.</b> Fechas día/mes/año, teléfonos con el código de tu país, moneda local en tus cotizaciones, nombres con dos apellidos.</li>
+      <li><b>Comunicación con tus clientes.</b> Si las plantillas de correo y los mensajes que salen hacia tus clientes se pueden escribir y firmar en español, sin textos en inglés que se cuelen.</li>
+    </ol>
+
+    <h2>Qué revisar y cómo comprobarlo</h2>
+    <div class="tabla">
+      <table>
+        <caption>Lista de revisión de un CRM en español</caption>
+        <thead><tr><th>Qué revisar</th><th>Cómo lo compruebas</th><th>Señal de alerta</th></tr></thead>
+        <tbody>
+          <tr><td>Soporte en español</td><td>Escribe una pregunta al soporte en español durante la prueba y mide cuánto tardan.</td><td>Te contestan en inglés o con un traductor automático.</td></tr>
+          <tr><td>Horario del soporte</td><td>Pregunta su horario y en qué zona horaria.</td><td>Solo atienden en horas en que tu negocio está cerrado.</td></tr>
+          <tr><td>Ayuda escrita</td><td>Busca en su centro de ayuda «importar contactos».</td><td>El artículo solo está en inglés o la traducción no se entiende.</td></tr>
+          <tr><td>Moneda del cobro</td><td>Revisa la página de precios desde tu país.</td><td>Te cobran en otra moneda y tu banco agrega comisiones.</td></tr>
+          <tr><td>Factura</td><td>Pregunta por escrito si emiten factura válida en tu país y qué datos piden.</td><td>Solo dan un recibo genérico. Consúltalo con tu contador.</td></tr>
+          <tr><td>Acentos y eñes</td><td>Importa un CSV de prueba con «Muñoz», «José» y «Peñalosa».</td><td>Salen símbolos raros en lugar de letras.</td></tr>
+          <tr><td>Teléfonos</td><td>Carga un número con el código de tu país.</td><td>Te obliga a un formato de otro país.</td></tr>
+          <tr><td>Fechas</td><td>Agenda una tarea para el 3 de abril y mira cómo se muestra.</td><td>Aparece como 4/3 y nadie en tu equipo lo lee igual.</td></tr>
+          <tr><td>Moneda en cotizaciones</td><td>Crea una cotización de prueba.</td><td>No puedes poner tu moneda ni tus impuestos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Las preguntas para mandarle al soporte</h2>
+    <p>Copia esto y mándalo durante la prueba. Cómo y cuándo te contestan es parte de la respuesta:</p>
+    <ul class="check">
+      <li>¿Su equipo de soporte atiende en español? ¿Por qué canales y en qué horario?</li>
+      <li>¿Puedo pagar en mi moneda local? ¿Con qué formas de pago?</li>
+      <li>¿Emiten factura válida en mi país? ¿Qué datos necesitan?</li>
+      <li>¿La ayuda de configuración inicial tiene costo? ¿En qué idioma se da?</li>
+      <li>¿Cómo exporto todos mis datos si decido irme?</li>
+    </ul>
+
+    <h2>La prueba de la eñe</h2>
+    <p>Es la prueba más rápida y la que más problemas destapa. Arma un archivo con cinco contactos inventados que tengan acentos, eñes y dos apellidos: «José Peñalosa Núñez», «María Ángeles Ibáñez». Guárdalo como CSV con codificación UTF-8 (en la mayoría de las hojas de cálculo aparece como opción al guardar). Impórtalo, ábrelo dentro del CRM, expórtalo de nuevo y abre el archivo que te devuelve.</p>
+    <p>Si los nombres sobreviven la ida y la vuelta, bien. Si no, imagina eso con toda tu lista de clientes, y con los correos que les vas a mandar con su nombre mal escrito.</p>
+
+    <h2>WhatsApp y los canales de tu país</h2>
+    <p>En buena parte de América Latina, la conversación con el cliente pasa por WhatsApp, no por correo. Si tu equipo vende por ahí, pregunta cómo se conecta el CRM con WhatsApp: si es parte del producto, si depende de un servicio aparte con su propio costo y qué tipo de cuenta de WhatsApp necesitas. No lo des por hecho porque viste el logo en la página de inicio. Si en tu negocio el cliente llega solo al mostrador y no conversas con él por mensajes, quizá no necesites esto en absoluto: haz el <a href="/elige-tu-crm/">test de 6 preguntas</a>.</p>
+
+    <NoTeDice>
+      <ul>
+        <li><b>«Disponible en español» suele querer decir la interfaz.</b> El soporte, la ayuda y la factura van por separado.</li>
+        <li><b>La traducción automática se nota.</b> Si un botón dice algo raro, la ayuda va a decir cosas más raras.</li>
+        <li><b>La factura es asunto tuyo.</b> Si no te sirve para tu contabilidad, el costo real es mayor que el precio. Pregúntale a tu contador antes de pagar.</li>
+        <li><b>El tipo de cambio cuenta.</b> Si te cobran en otra moneda, lo que pagas cada mes se mueve aunque el precio no cambie.</li>
+      </ul>
+    </NoTeDice>
+
+    <h2>Español neutro y español de tu país</h2>
+    <p>Hay detalles que parecen menores y no lo son. Si tu CRM manda correos automáticos a tus clientes, revisa el tono: ¿les habla de tú, de usted o de vos? ¿Usa palabras que en tu país suenan raras? Casi todos los CRM te dejan editar esas plantillas, pero alguien tiene que sentarse a revisarlas una por una antes de activarlas. Hazlo antes de prender cualquier automatización, no después de que tus clientes ya recibieron el primer correo.</p>
+    <p>Para lo demás, si es tu primer CRM, lee <a href="/que-es-un-crm/">qué es un CRM</a> y <a href="/crm-para-pequenas-empresas/">cómo elegir uno para una pequeña empresa</a>. Si estás por registrarte en un plan sin costo, pasa antes por <a href="/crm-gratis/">la lista de límites de los CRM gratis</a>.</p>
+  </article>
+  <Guias actual="/crm-en-espanol/" />
+</Base>

@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Veredicto from '../components/Veredicto.astro';
+import NoTeDice from '../components/NoTeDice.astro';
+import Faq from '../components/Faq.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM gratis', path: '/crm-gratis/' }];
+const pasos = [
+  { n: 'Busca la página de precios, no la de inicio', t: 'La palabra «gratis» está en la portada; los límites están en la tabla de planes. Ábrela y busca la columna del plan sin costo.' },
+  { n: 'Cuenta tus usuarios y tus contactos de dentro de un año', t: 'Compara esos dos números con los topes del plan. Si ya los pasas en un año, el plan gratis es una prueba larga, no un plan.' },
+  { n: 'Busca las tres palabras clave', t: 'Exportar, automatización y API. Si alguna no aparece en el plan gratis, pregunta por escrito si está incluida.' },
+  { n: 'Lee qué pasa al llegar al límite', t: 'Hay planes que te bloquean nuevos contactos y otros que te cambian de plan. Que te lo digan antes, no cuando ocurra.' },
+  { n: 'Regístrate con datos de prueba', t: 'Crea una cuenta y carga 10 contactos inventados, con acentos y eñes. No metas tus clientes reales todavía.' },
+  { n: 'Exporta esos 10 contactos', t: 'Descarga tus datos y abre el archivo. Si no puedes exportar, o salen sin historial o con los acentos rotos, ya tienes tu respuesta.' },
+  { n: 'Decide con la cuenta del año', t: 'Calcula cuánto pagarías al año el día que el plan gratis no te alcance. Si esa cifra no la pagarías, busca otra opción desde hoy.' },
+];
+const qs = [
+  { q: '¿Existe un CRM gratis de verdad?', a: 'Existen planes sin costo y sin fecha de vencimiento, pero casi siempre con topes de usuarios, contactos o funciones. Sirven para empezar; revisa los límites antes de cargar tus clientes.' },
+  { q: '¿Qué diferencia hay entre un plan gratis y una prueba gratis?', a: 'El plan gratis no vence pero viene recortado. La prueba gratis trae casi todo, pero solo por unos días; al terminar pagas o pierdes acceso.' },
+  { q: '¿Un CRM de código abierto es gratis?', a: 'La licencia puede no costar, pero tú pagas el servidor, la instalación, las actualizaciones y la seguridad. Si no tienes a alguien técnico, sale caro en tiempo.' },
+  { q: '¿Qué reviso antes de registrarme en un CRM gratis?', a: 'Topes de usuarios y contactos, si puedes exportar tus datos, si incluye automatizaciones y qué pasa cuando llegas al límite.' },
+];
+---
+<Base
+  title="CRM gratis: lo que limitan los planes gratis (checklist)"
+  description="Qué suelen limitar los CRM gratis (usuarios, contactos, exportar, automatizaciones) y cómo detectarlo antes de registrarte. Con checklist de 7 pasos."
+  path="/crm-gratis/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo revisar un CRM gratis antes de registrarte', pasos), faqLd(qs)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>CRM gratis: qué te dan y qué te cobran después</h1>
+    <Veredicto texto="Un CRM gratis sirve para probar el hábito, no para quedarte. Antes de cargar tus clientes, revisa cómo sales." />
+
+    <p>«CRM gratis» es de lo más buscado sobre CRM, y tiene sentido: nadie quiere pagar por algo que no sabe si va a usar. El problema es que «gratis» significa cosas distintas según quién lo diga, y casi nunca significa «todo, sin costo, para siempre».</p>
+    <p>Aquí no vamos a recomendarte un producto: no publicamos lo que no podemos comprobar, y los planes cambian seguido. Lo que sí podemos darte es la forma de revisar cualquier CRM gratis en media hora, antes de meter ahí tu lista de clientes. Si no tienes claro qué hace un CRM, empieza por <a href="/que-es-un-crm/">qué es un CRM</a>.</p>
+
+    <h2>Los tres tipos de «gratis»</h2>
+    <div class="tabla">
+      <table>
+        <caption>No todo lo gratis es igual</caption>
+        <thead><tr><th>Tipo</th><th>Qué es</th><th>La trampa</th></tr></thead>
+        <tbody>
+          <tr><td><b>Plan gratis</b></td><td>Un plan sin costo y sin fecha de vencimiento.</td><td>Viene recortado: menos usuarios, menos contactos o menos funciones.</td></tr>
+          <tr><td><b>Prueba gratis</b></td><td>El producto casi completo por unos días.</td><td>Te acostumbras a funciones que luego cuestan, y al terminar pagas o te quedas sin acceso.</td></tr>
+          <tr><td><b>Código abierto</b></td><td>Software que puedes instalar en tu propio servidor.</td><td>La licencia no cuesta, pero el servidor, la instalación y el mantenimiento sí.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Los tres pueden servir. Lo que no sirve es confundirlos: tratar una prueba como si fuera un plan, o un código abierto como si no tuviera costo.</p>
+
+    <h2>Lo que los planes gratis suelen limitar</h2>
+    <p>Esta lista es de lo que se limita con más frecuencia en los planes gratis de software de CRM. No todos los planes limitan todo; úsala para saber dónde mirar en la tabla de precios:</p>
+    <ol>
+      <li><b>Usuarios.</b> Cuántas personas pueden entrar. Si son dos y ustedes son tres, alguien comparte contraseña, y eso se rompe pronto.</li>
+      <li><b>Contactos o registros.</b> Un tope de clientes guardados. Haz la cuenta con los que tendrás en un año.</li>
+      <li><b>Embudos de venta.</b> A veces solo uno. Si vendes dos cosas muy distintas, se mezclan.</li>
+      <li><b>Automatizaciones.</b> Los recordatorios y correos automáticos suelen ser lo primero que se recorta.</li>
+      <li><b>Reportes.</b> Puede que veas tus datos, pero no cruzarlos ni descargarlos.</li>
+      <li><b>Exportación.</b> La más importante. Si no puedes sacar tus datos, no son del todo tuyos.</li>
+      <li><b>Integraciones y API.</b> Conectar tu correo, tu web o tu facturación puede quedar para los planes de pago.</li>
+      <li><b>Almacenamiento.</b> Espacio para archivos adjuntos, como cotizaciones o contratos.</li>
+      <li><b>Soporte.</b> En los planes gratis suele ser solo un centro de ayuda o un foro, sin persona que conteste.</li>
+      <li><b>Marca del proveedor.</b> Formularios o correos que salen con el logo del software, no el tuyo.</li>
+      <li><b>Historial.</b> Algunos guardan solo cierto tiempo de actividad.</li>
+      <li><b>Campos personalizados.</b> Poder agregar el dato que tu negocio necesita y el formulario estándar no trae.</li>
+    </ol>
+
+    <h2>Checklist: cómo revisar un CRM gratis antes de registrarte</h2>
+    <p>Siete pasos. Media hora. Te ahorra mudar tus clientes dos veces.</p>
+    <ol class="check">
+      {pasos.map((p) => <li><b>{p.n}.</b> {p.t}</li>)}
+    </ol>
+
+    <h2>Señales de alerta</h2>
+    <ul>
+      <li>La página de precios dice «contáctanos» para ver qué incluye el plan gratis.</li>
+      <li>Te piden tarjeta de crédito para un plan que se anuncia sin costo.</li>
+      <li>No encuentras en ningún lado cómo exportar tus datos.</li>
+      <li>Lo que viste en el video de presentación no aparece en tu cuenta gratis.</li>
+      <li>La cuenta se llena de avisos para pasarte de plan antes de que cargues tu primer contacto.</li>
+    </ul>
+
+    <NoTeDice>
+      <ul>
+        <li><b>El plan gratis es parte de la venta.</b> Está pensado para que te acostumbres y pases a pagar. No está mal, pero conviene saberlo.</li>
+        <li><b>El costo de verdad es mudarte.</b> Cada mes que cargas datos en un sistema hace más caro salir de él.</li>
+        <li><b>Las condiciones cambian.</b> Lo que hoy entra en el plan gratis puede salir mañana. Guarda una captura de la tabla de precios el día que te registras.</li>
+        <li><b>«Ilimitado» casi siempre tiene asterisco.</b> Busca la letra chica de uso razonable.</li>
+      </ul>
+    </NoTeDice>
+
+    <h2>Cuándo conviene pagar</h2>
+    <p>Pagar tiene sentido cuando el CRM ya te hace ganar más de lo que cuesta. Una forma simple de verlo, en tu moneda: si el plan te cuesta lo mismo que una venta al mes y el CRM te ayuda a no perder al menos una venta al mes por olvido, se paga solo. Si no puedes contar una sola venta que salvaste, no lo necesitas todavía.</p>
+    <p>Y si haces la cuenta y lo que pierdes no son ventas por olvido sino clientes que no vuelven, el problema es otro: no te falta un CRM, te falta un programa de lealtad. Lo explicamos en <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a>, y el <a href="/elige-tu-crm/">test de 6 preguntas</a> te dice cuál es tu caso.</p>
+
+    <h2>Lo gratis que de verdad sirve</h2>
+    <p>Antes de cualquier software, hay una herramienta sin costo que casi todos ya tienen: la hoja de cálculo. Con seis columnas (nombre, teléfono, qué compró, última compra, próximo paso y fecha del próximo paso) y el hábito de ordenarla cada lunes, ya tienes la parte más útil de un CRM. Cuando esa hoja no te alcance, sabrás exactamente qué buscar en un CRM, porque sabrás qué te faltó.</p>
+  </article>
+  <div class="prosa"><Faq qs={qs} /></div>
+  <Guias actual="/crm-gratis/" />
+</Base>

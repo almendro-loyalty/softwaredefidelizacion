@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Elige from '../components/Elige.astro';
+import Almendro from '../components/Almendro.astro';
+import Guias from '../components/Guias.astro';
+---
+<Base
+  title="Software de fidelización y CRM: elige sin rodeos"
+  description="¿Necesitas un CRM de ventas, una tarjeta de lealtad o te basta una hoja? Contesta 5 preguntas y recibe un veredicto claro, en español."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <p class="tag">Guía independiente</p>
+    <h1>Elige tu CRM en 5 preguntas</h1>
+    <p class="lead">Antes de pagar un CRM, contesta esto. Te decimos si necesitas un CRM de ventas, una tarjeta de lealtad o si todavía te basta una hoja. Veredicto en una línea, sin letra chica.</p>
+    <ul class="marcas"><li>Sin registro</li><li>En español</li><li>No guardamos tus respuestas</li></ul>
+  </section>
+  <div class="herramienta" id="test">
+    <Elige n={5} />
+  </div>
+
+  <section class="prosa">
+    <h2>La regla, sin rodeos</h2>
+    <p>Casi todo el software para «tener clientes ordenados» cae en una de tres cajas. El error más caro es comprar la caja equivocada: pagar un CRM de ventas cuando tu cliente entra solo a tu local, o seguir con una hoja cuando ya tienes un equipo persiguiendo cotizaciones.</p>
+    <div class="tabla">
+      <table>
+        <caption>Qué caja te toca</caption>
+        <thead><tr><th>Si tu negocio…</th><th>Lo que necesitas</th><th>Lo que te resuelve</th></tr></thead>
+        <tbody>
+          <tr><td>Persigue cada venta por llamada, WhatsApp o visita</td><td><b>CRM de ventas</b></td><td>Saber a quién seguir hoy y en qué etapa va cada trato.</td></tr>
+          <tr><td>Vende en mostrador y el cliente vuelve seguido</td><td><b>Lealtad en tienda</b></td><td>Que el cliente que ya entró regrese más veces.</td></tr>
+          <tr><td>Atiende pocos clientes y lo lleva una persona</td><td><b>Una hoja de cálculo</b></td><td>Orden básico sin pagar nada todavía.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Si no sabes qué es un CRM, empieza por <a href="/que-es-un-crm/">qué es un CRM</a>. Si ya ibas a registrarte en uno gratis, antes lee <a href="/crm-gratis/">qué suelen limitar los planes gratis</a>. Y si tu negocio es de mostrador, compara <a href="/crm-vs-tarjeta-de-lealtad/">CRM contra tarjeta de lealtad</a>.</p>
+    <h2>Cómo escribimos</h2>
+    <ul>
+      <li><b>Veredicto primero.</b> Cada guía abre con una línea que puedes llevarte aunque no leas el resto.</li>
+      <li><b>Lo que el vendedor no te dice.</b> Cada guía tiene un recuadro con lo que no sale en la página de precios.</li>
+      <li><b>Sin datos inventados.</b> Si no podemos comprobar un precio o una función, no lo ponemos: te decimos cómo comprobarlo tú.</li>
+    </ul>
+  </section>
+
+  <Guias titulo="Guías" />
+  <Almendro campaign="home" />
+</Base>
