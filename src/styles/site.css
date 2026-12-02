@@ -53,6 +53,9 @@ main{padding:0 20px}
 
 /* Quiz */
 .herramienta{max-width:var(--max);margin:0 auto}
+.pasos-l{font-size:15px;line-height:1.45;margin:0 0 10px}
+.pasos-l span{white-space:nowrap}
+.pasos-l b{display:inline-block;min-width:22px;text-align:center;background:var(--cobalto);color:#fff;border-radius:3px;margin-right:2px}
 .quiz fieldset{border:0;border-top:3px solid var(--linea);margin:0;padding:12px 0 14px}
 .quiz legend{font-weight:700;font-size:19px;line-height:1.25;padding:0;margin-bottom:10px;float:left;width:100%}
 .quiz .ops{clear:both}
@@ -127,7 +130,8 @@ footer.pie::after{content:'Un proyecto de Almendro Labs';display:block;margin-to
 
 .sticky{display:none}
 @media (max-width:760px){
-  .has-sticky .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;background:var(--cobalto);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border-top:3px solid var(--rojo);z-index:5}
+  .has-sticky .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;background:var(--cobalto);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border-top:3px solid var(--rojo);z-index:5;transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+  .has-sticky .sticky.on{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
   .has-sticky{padding-bottom:52px}
   body{font-size:17px}
   .top{padding:12px 20px 10px}

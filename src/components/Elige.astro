@@ -1,7 +1,7 @@
 ---
 import { almendroUrl } from '../data/site';
-interface Props { n?: 5 | 6; campaign?: string }
-const { n = 6, campaign = 'elige-tu-crm' } = Astro.props;
+interface Props { n?: 5 | 6 }
+const { n = 6 } = Astro.props;
 const Q = [
   { id: 'tipo', t: '¿Qué tipo de negocio tienes?', o: [
     ['cafe', 'Cafetería o panadería'], ['rest', 'Restaurante o comida'], ['belleza', 'Barbería, salón o uñas'],
@@ -18,8 +18,9 @@ const Q = [
     ['yo', 'Solo yo'], ['caja', 'Yo y quien atiende la caja'], ['equipo', 'Un equipo de ventas'] ] },
 ];
 const preguntas = n === 6 ? Q : Q.filter((q) => q.id !== 'dur');
-const href = almendroUrl(campaign);
+const href = almendroUrl('transicion', Astro.url.pathname);
 ---
+<p class="pasos-l"><span><b>1</b> Contesta las {preguntas.length} preguntas ·</span> <span><b>2</b> Mira tu veredicto ·</span> <span><b>3</b> Lee qué sigue</span></p>
 <form class="quiz" id="quiz" data-n={n} novalidate>
   {preguntas.map((q, i) => (
     <fieldset>
@@ -123,6 +124,7 @@ const href = almendroUrl(campaign);
     $('r-por').innerHTML = r.por[p].map((t) => `<li>${t}</li>`).join('');
     $('r-siguiente').innerHTML = SIG[p];
     const res = $('resultado'); res.hidden = false; res.dataset.perfil = p;
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
     const tr = $('trans');
     if (p === 'L') {
       $('chip').textContent = `${TIPO[a.tipo]} · ${SELLOS[a.freq]} sellos · ${PREMIO[a.tipo]}`;
