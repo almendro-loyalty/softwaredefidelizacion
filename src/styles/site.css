@@ -140,3 +140,6 @@ footer.pie::after{content:'Un proyecto de Almendro Labs';display:block;margin-to
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.top nav,.sticky,.pie,.alm,.trans{display:none}}
 .malos,.buenos{list-style:none;padding:0}
+/* T6: imagen humana del héroe (una sola, debajo de la herramienta del héroe) */
+.heroe-foto{margin:28px auto 32px;max-width:760px}
+.heroe-foto img{display:block;width:100%;height:auto;border:3px solid var(--linea);box-shadow:8px 8px 0 var(--cobalto)}
