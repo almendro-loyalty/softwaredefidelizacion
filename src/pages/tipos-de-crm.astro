@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Veredicto from '../components/Veredicto.astro';
+import NoTeDice from '../components/NoTeDice.astro';
+import Faq from '../components/Faq.astro';
+import Guias from '../components/Guias.astro';
+import Almendro from '../components/Almendro.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/tipos-de-crm/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tipos de CRM', path }];
+const tipos = [
+  { t: 'Operativo', hace: 'El día a día: contactos, etapas de cada venta, tareas y recordatorios de seguimiento.', si: 'Quien vende con cotización y seguimiento, aunque sea una sola persona.', no: 'Quien cobra en el momento y no tiene nada que perseguir.', v: 'El que casi todo negocio chico con ventas por seguimiento necesita primero.' },
+  { t: 'Analítico', hace: 'Mirar los datos: qué se vende, quién compra, en qué etapa se pierden ventas.', si: 'El dueño que ya tiene datos cargados y quiere decidir con ellos.', no: 'Quien todavía no registra sus ventas: sin datos no hay nada que analizar.', v: 'Útil en dosis pequeñas; un par de reportes bastan al principio.' },
+  { t: 'Colaborativo', hace: 'Que varias áreas vean al mismo cliente: ventas, soporte y cobranza en una sola ficha.', si: 'Equipos de varias personas o áreas que hablan con los mismos clientes.', no: 'Tres personas en el mismo cuarto que ya se lo dicen de viva voz.', v: 'Si te lo venden y son menos de cinco, te están vendiendo de más.' },
+];
+const qs = [
+  { q: '¿Cuáles son los tres tipos de CRM?', a: 'Operativo, analítico y colaborativo. El operativo maneja el día a día de las ventas, el analítico mira los datos y el colaborativo comparte al cliente entre áreas. En la práctica, un mismo programa mezcla los tres.' },
+  { q: '¿Qué tipo de CRM es mejor para una pyme?', a: 'El operativo, con un poco de analítico: contactos, etapas, recordatorios y dos o tres reportes. El colaborativo empieza a pagar cuando hay varias áreas hablando con los mismos clientes.' },
+  { q: '¿Hay CRM por industria?', a: 'Sí, hay programas armados para inmobiliarias, clínicas, talleres y otros rubros. No son un cuarto tipo: son CRM operativos con campos y etapas ya configurados para ese rubro.' },
+];
+---
+<Base
+  title="Tipos de CRM: operativo, analítico y colaborativo"
+  description="Los tipos de CRM en una tabla: qué hace cada uno, para quién sirve y para quién no. Al final, el test que te dice cuál necesitas, sin rodeos."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(qs)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Los tipos de CRM, con veredicto para cada uno</h1>
+    <Veredicto texto="Hay tres tipos de CRM: operativo, analítico y colaborativo. Un negocio chico casi siempre necesita solo el primero, y a veces ninguno." />
+    <p>Los tipos de CRM son tres, según el trabajo que hacen: el operativo lleva el día a día de las ventas, el analítico mira los datos y el colaborativo comparte al cliente entre áreas. Abajo va cada uno con su veredicto en una línea. Si prefieres saltarte la teoría, <a href="/elige-tu-crm/">haz el test de CRM</a> y en un minuto sabes qué necesitas.</p>
+
+    <h2>¿Cuáles son los tipos de CRM?</h2>
+    <div class="tabla">
+      <table>
+        <caption>Los tres tipos de CRM, sin rodeos</caption>
+        <thead><tr><th>Tipo</th><th>Qué hace</th><th>Para quién sí</th><th>Para quién no</th><th>Veredicto en una línea</th></tr></thead>
+        <tbody>
+          {tipos.map((x) => <tr><td><b>{x.t}</b></td><td>{x.hace}</td><td>{x.si}</td><td>{x.no}</td><td>{x.v}</td></tr>)}
+          <tr><td><b>Ejemplo resuelto:</b> tienda de mostrador con 300 clientes al mes</td><td>Cobra en el momento; casi nada que perseguir.</td><td>Operativo, solo si un día vende por pedido.</td><td>Analítico y colaborativo: no hay datos ni equipos que los paguen.</td><td>No necesita CRM: necesita que esos 300 vuelvan. Eso es lealtad.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La división es de libro. En la vida real un mismo programa trae algo de los tres, y lo que cambia es cuánto de cada uno pagas. La definición de cada palabra está en <a href="/que-es-un-crm/">qué es un CRM</a>.</p>
+
+    <h2>CRM operativo: qué hace y para quién</h2>
+    <p>Es el CRM que la mayoría imagina: la lista de contactos con su historial, las ventas ordenadas por etapas («contactado», «cotizado», «ganado») y el recordatorio de «llamar a Rosa el jueves». Sirve a quien vende con seguimiento: una agencia, un taller que cotiza, un despacho, una distribuidora. Si cada venta lleva más de una conversación, este es el tuyo. Lo que el vendedor no te dice: funciona solo si alguien carga cada llamada.</p>
+
+    <h2>CRM analítico: qué hace y para quién</h2>
+    <p>El analítico no toca al cliente: mira los números. Cuántas ventas cerraste, en qué etapa se caen, qué producto se vende con cuál, qué clientes dejaron de comprar. Sirve al dueño que ya tiene datos y quiere decidir con ellos. El problema es el orden: sin un operativo bien llevado no hay datos, y un tablero vacío se ve igual de bonito en la demo que inútil en tu negocio.</p>
+
+    <h2>CRM colaborativo: qué hace y para quién</h2>
+    <p>El colaborativo pone al mismo cliente frente a varias áreas: ventas ve lo que reclamó en soporte y cobranza ve lo que se le prometió. Es útil cuando hay equipos distintos hablando con la misma gente. En un negocio de tres personas, la colaboración se resuelve en voz alta; pagar módulos para eso es pagar por una reunión que ya tienes.</p>
+
+    <h2>¿Qué tipo de CRM necesita un negocio pequeño?</h2>
+    <p>Si vendes con seguimiento: un operativo sencillo, con dos o tres reportes del analítico. Contactos, etapas, recordatorios y saber dónde se te caen las ventas. Nada más al principio. Si atiendes a menos de 50 clientes al mes, una hoja de cálculo bien armada todavía aguanta. Antes de registrarte en cualquier plan, revisa en <a href="/que-es-un-crm/">qué es un CRM</a> la lista de preguntas para el vendedor.</p>
+
+    <h2>Cuando ningún CRM encaja en la caja</h2>
+    <p>Hay negocios donde ninguno de los tres tipos sirve: los de mostrador. Una cafetería, una barbería o una tienda cobran en el momento; no hay cotización que perseguir ni etapa que mover. Lo que les falta no es un CRM, es que el cliente que ya entró vuelva. Para eso hay herramientas de lealtad, y la diferencia la contamos completa en <a href="/crm-vs-tarjeta-de-lealtad/">CRM o tarjeta de lealtad</a>.</p>
+
+    <NoTeDice>
+      <ul>
+        <li><b>Los «tipos» son una forma de venderte módulos.</b> Pregunta qué del operativo, del analítico y del colaborativo trae el plan que estás viendo.</li>
+        <li><b>El analítico necesita meses de datos.</b> Si te lo cobran desde el primer día, pagas por un tablero vacío.</li>
+        <li><b>El colaborativo cobra por usuario.</b> Haz la cuenta con todas las personas que lo van a abrir, no solo con los vendedores.</li>
+      </ul>
+    </NoTeDice>
+  </article>
+
+  <Almendro />
+
+  <article class="prosa">
+    <h2>Haz el test: qué CRM necesitas</h2>
+    <p>La tabla te dice qué hace cada tipo; el test te dice cuál te toca a ti. Son preguntas de opción múltiple sobre cómo vendes, cada cuánto vuelve tu cliente y quién lo va a usar. Al final te da un veredicto: CRM de ventas, lealtad en tienda o, por ahora, una hoja de cálculo.</p>
+    <p><a class="btn rojo" href="/elige-tu-crm/">Hacer el test de CRM →</a></p>
+  </article>
+  <div class="prosa"><Faq qs={qs} /></div>
+  <Guias actual={path} />
+</Base>
