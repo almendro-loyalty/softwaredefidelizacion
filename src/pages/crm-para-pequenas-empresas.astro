@@ -5,6 +5,7 @@ import Veredicto from '../components/Veredicto.astro';
 import NoTeDice from '../components/NoTeDice.astro';
 import Guias from '../components/Guias.astro';
 import { breadcrumbLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM para pequeñas empresas', path: '/crm-para-pequenas-empresas/' }];
 const pasos = [
   { n: 'Confirma que es un problema de seguimiento', t: 'Haz el test de 6 preguntas. Si tu problema es que el cliente no vuelve, no necesitas un CRM de ventas sino lealtad en tienda.' },
@@ -102,5 +103,6 @@ const pasos = [
     </ul>
     <p>Si no hay respuestas claras a estas tres preguntas, ningún CRM va a funcionar, por bueno que sea. Si te pierdes con algún término, el <a href="/glosario-crm/">glosario de CRM</a> lo traduce.</p>
   </article>
+  <BloqueGuia tema="el CRM para pequeñas empresas" ruta="/crm-para-pequenas-empresas/" />
   <Guias actual="/crm-para-pequenas-empresas/" />
 </Base>

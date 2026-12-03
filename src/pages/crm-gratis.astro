@@ -6,6 +6,7 @@ import NoTeDice from '../components/NoTeDice.astro';
 import Faq from '../components/Faq.astro';
 import Guias from '../components/Guias.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM gratis', path: '/crm-gratis/' }];
 const pasos = [
   { n: 'Busca la página de precios, no la de inicio', t: 'La palabra «gratis» está en la portada; los límites están en la tabla de planes. Ábrela y busca la columna del plan sin costo.' },
@@ -100,5 +101,6 @@ const qs = [
     <p>Antes de cualquier software, hay una herramienta sin costo que casi todos ya tienen: la hoja de cálculo. Con seis columnas (nombre, teléfono, qué compró, última compra, próximo paso y fecha del próximo paso) y el hábito de ordenarla cada lunes, ya tienes la parte más útil de un CRM. Cuando esa hoja no te alcance, sabrás exactamente qué buscar en un CRM, porque sabrás qué te faltó.</p>
   </article>
   <div class="prosa"><Faq qs={qs} /></div>
+  <BloqueGuia tema="el CRM gratis" ruta="/crm-gratis/" />
   <Guias actual="/crm-gratis/" />
 </Base>

@@ -5,6 +5,7 @@ import Veredicto from '../components/Veredicto.astro';
 import NoTeDice from '../components/NoTeDice.astro';
 import Guias from '../components/Guias.astro';
 import { breadcrumbLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM en español', path: '/crm-en-espanol/' }];
 ---
 <Base
@@ -80,5 +81,6 @@ const migas = [{ name: 'Inicio', path: '/' }, { name: 'CRM en español', path: '
     <p>Hay detalles que parecen menores y no lo son. Si tu CRM manda correos automáticos a tus clientes, revisa el tono: ¿les habla de tú, de usted o de vos? ¿Usa palabras que en tu país suenan raras? Casi todos los CRM te dejan editar esas plantillas, pero alguien tiene que sentarse a revisarlas una por una antes de activarlas. Hazlo antes de prender cualquier automatización, no después de que tus clientes ya recibieron el primer correo.</p>
     <p>Para lo demás, si es tu primer CRM, lee <a href="/que-es-un-crm/">qué es un CRM</a> y <a href="/crm-para-pequenas-empresas/">cómo elegir uno para una pequeña empresa</a>. Si estás por registrarte en un plan sin costo, pasa antes por <a href="/crm-gratis/">la lista de límites de los CRM gratis</a>.</p>
   </article>
+  <BloqueGuia tema="el CRM en español" ruta="/crm-en-espanol/" />
   <Guias actual="/crm-en-espanol/" />
 </Base>

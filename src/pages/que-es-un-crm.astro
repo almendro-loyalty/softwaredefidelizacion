@@ -6,6 +6,7 @@ import NoTeDice from '../components/NoTeDice.astro';
 import Faq from '../components/Faq.astro';
 import Guias from '../components/Guias.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Qué es un CRM', path: '/que-es-un-crm/' }];
 const pasos = [
   { n: 'Escribe tu proceso de venta en papel', t: 'Anota las etapas por las que pasa un cliente, desde que te contacta hasta que te paga. Si no puedes escribirlas, el CRM no te las va a inventar.' },
@@ -131,5 +132,6 @@ const qs = [
     <p>Un vendedor que contesta esto claro y por escrito ya te dijo mucho de cómo va a ser después.</p>
   </article>
   <div class="prosa"><Faq qs={qs} /></div>
+  <BloqueGuia tema="qué es un CRM" ruta="/que-es-un-crm/" />
   <Guias actual="/que-es-un-crm/" />
 </Base>

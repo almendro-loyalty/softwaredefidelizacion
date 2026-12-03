@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import Guias from '../components/Guias.astro';
 import { breadcrumbLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Glosario de CRM', path: '/glosario-crm/' }];
 const T: [string, string][] = [
   ['API', 'Puerta para que dos programas se hablen sin que tú copies datos a mano. Si un CRM no la tiene, conectarlo con otras herramientas depende de lo que el fabricante haya hecho.'],
@@ -70,5 +71,6 @@ const idDe = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
     </dl>
     <p>¿Ya entiendes las palabras pero no sabes qué te toca? Haz el <a href="/elige-tu-crm/">test de 6 preguntas</a>, o revisa <a href="/crm-gratis/">qué limitan los CRM gratis</a> antes de registrarte.</p>
   </article>
+  <BloqueGuia tema="el glosario de CRM" ruta="/glosario-crm/" />
   <Guias actual="/glosario-crm/" />
 </Base>
